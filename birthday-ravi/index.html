@@ -87,6 +87,31 @@ h2.title{font-size:54px;color:var(--rose);line-height:1.1}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.35);animation:floaty 3s ease-in-out infinite}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 @media(max-width:480px){h2.title{font-size:44px}.cover-card h1{font-size:54px}.arch img{height:400px}}
+
+/* ===== 3D animation upgrade ===== */
+.balloon{transform-style:preserve-3d;animation:balloon3d 5s ease-in-out infinite}
+@keyframes balloon3d{0%,100%{transform:translateY(0) rotateY(-38deg) rotateZ(-5deg)}50%{transform:translateY(-34px) rotateY(38deg) rotateZ(5deg)}}
+.conf{transform-style:preserve-3d;animation-name:fall3d}
+@keyframes fall3d{0%{transform:translateY(-30px) rotateX(0) rotateY(0) rotateZ(0)}100%{transform:translateY(112vh) rotateX(720deg) rotateY(540deg) rotateZ(360deg)}}
+#cover{perspective:1200px}
+.cover-card{transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.25,1)}
+#cover.opening .cover-card{transform:rotateY(88deg) scale(.92)}
+.cover-card .cake{display:inline-block;transform-style:preserve-3d;cursor:pointer}
+.letter{display:inline-block;transform-style:preserve-3d;animation:letterIn .9s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes letterIn{from{opacity:0;transform:translateY(46px) rotateX(-95deg) scale(.6)}to{opacity:1;transform:none}}
+.hero h1,.cover-card h1{perspective:800px}
+.card,.arch,.count .box{transform-style:preserve-3d;will-change:transform}
+.count .box{opacity:0;transform:rotateX(-90deg);transform-origin:top center;transition:transform .9s cubic-bezier(.2,.9,.3,1.3),opacity .5s}
+.count .box.flip-in{opacity:1;transform:none}
+.count .box:nth-child(2){transition-delay:.15s}.count .box:nth-child(3){transition-delay:.3s}.count .box:nth-child(4){transition-delay:.45s}
+/* 3D gallery carousel */
+.carousel-scene{perspective:1100px;height:330px;position:relative;margin-top:30px;touch-action:pan-y;cursor:grab}
+.carousel{position:absolute;left:50%;top:50%;width:210px;height:270px;margin:-135px 0 0 -105px;transform-style:preserve-3d;will-change:transform}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:3px solid #fff;box-shadow:0 22px 44px rgba(16,29,66,.4);backface-visibility:hidden}
+.carousel-hint{font-family:Poppins,sans-serif;font-size:13px;color:#8a7a9a;margin-top:8px}
+.fly-balloon{position:fixed;bottom:-90px;z-index:35;pointer-events:none;transform-style:preserve-3d;animation:flyUp linear infinite;filter:drop-shadow(0 12px 16px rgba(16,29,66,.35))}
+@keyframes flyUp{0%{transform:translateY(0) rotateY(-40deg)}50%{transform:translateY(-55vh) translateX(26px) rotateY(40deg)}100%{transform:translateY(-115vh) translateX(-14px) rotateY(-40deg)}}
+@media(max-width:480px){.carousel{width:180px;height:240px;margin:-120px 0 0 -90px}.carousel-scene{height:300px}}
 </style>
 </head>
 <body class="locked">
@@ -210,6 +235,47 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 // language
 function setLang(l){document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});document.getElementById('btnEn').classList.toggle('on',l==='en');document.getElementById('btnNp').classList.toggle('on',l==='np');try{localStorage.setItem('bdayLang',l);}catch(e){}}
 try{var saved=localStorage.getItem('bdayLang');if(saved==='np')setLang('np');}catch(e){}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+// ===== 3D animation upgrade =====
+// name letters 3D ubhar kar
+function splitLetters(el){if(!el)return;var html=el.innerHTML;var parts=html.split(/<br\s*\/?>/i);el.innerHTML=parts.map(function(part){return part.split('').map(function(ch,i){return ch===' '?' ':'<span class="letter" style="animation-delay:'+(i*0.055)+'s">'+ch+'</span>';}).join('');}).join('<br>');}
+function splitNames(){splitLetters(document.querySelector('.hero h1'));splitLetters(document.querySelector('.cover-card h1'));}
+splitNames();
+var _setLang=setLang;setLang=function(l){_setLang(l);splitNames();};
+// cake 3D tilt chhune par + card/arch tilt
+function addTilt(el,max){if(!el)return;function move(x,y){var r=el.getBoundingClientRect();var px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(px*max*2)+'deg) rotateX('+(-py*max*2)+'deg) scale(1.04)';}
+el.addEventListener('pointermove',function(e){move(e.clientX,e.clientY);});
+el.addEventListener('pointerleave',function(){el.style.transform='';});
+el.addEventListener('touchmove',function(e){var t=e.touches[0];move(t.clientX,t.clientY);},{passive:true});
+el.addEventListener('touchend',function(){el.style.transform='';});}
+addTilt(document.querySelector('.cover-card .cake'),22);
+addTilt(document.querySelector('.arch'),9);
+document.querySelectorAll('.card').forEach(function(c){addTilt(c,7);});
+// countdown dabbe ghum kar khulein
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.count .box').forEach(function(b){b.classList.add('flip-in');});cio.disconnect();}});},{threshold:.3});
+var countEl=document.querySelector('.count');if(countEl)cio.observe(countEl);
+// gallery 3D carousel swipe wala
+(function(){var g=document.querySelector('.gallery');if(!g)return;var imgs=Array.prototype.slice.call(g.querySelectorAll('img'));var scene=document.createElement('div');scene.className='carousel-scene';var car=document.createElement('div');car.className='carousel';imgs.forEach(function(im,i){im.className='';car.appendChild(im);});scene.appendChild(car);g.parentNode.replaceChild(scene,g);
+var hint=document.createElement('div');hint.className='carousel-hint';hint.textContent='👆 Swipe karke ghumao / Swipe to spin';scene.parentNode.insertBefore(hint,scene.nextSibling);
+function layout(){var w=car.offsetWidth;var radius=Math.round((w/2)/Math.tan(Math.PI/imgs.length))+26;imgs.forEach(function(im,i){im.style.transform='rotateY('+(i*360/imgs.length)+'deg) translateZ('+radius+'px)';});}
+layout();window.addEventListener('resize',layout);
+var angle=0,vel=0.25,dragging=false,lastX=0;
+function render(){if(!dragging){angle+=vel;vel+=(0.25-vel)*0.02;}car.style.transform='rotateY('+angle+'deg)';requestAnimationFrame(render);}
+render();
+scene.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;scene.setPointerCapture(e.pointerId);});
+scene.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;angle+=dx*0.45;vel=dx*0.45;});
+scene.addEventListener('pointerup',function(){dragging=false;});
+scene.addEventListener('pointercancel',function(){dragging=false;});})();
+// gubbare 3D ghumte hue upar udein
+(function(){var em=['🎈','🎈','🎉','🎊','🎈'];for(var i=0;i<7;i++){var b=document.createElement('div');b.className='fly-balloon';b.textContent=em[i%em.length];b.style.left=(4+Math.random()*88)+'vw';b.style.fontSize=(34+Math.random()*30)+'px';b.style.animationDuration=(11+Math.random()*9)+'s';b.style.animationDelay=(-Math.random()*14)+'s';document.body.appendChild(b);}})();
+// GSAP hero entrance
+if(window.gsap){gsap.from('.hero .kicker',{y:-40,opacity:0,duration:1,ease:'back.out(1.7)',delay:.2});
+gsap.from('.hero .date,.hero .place',{y:30,opacity:0,duration:1,stagger:.18,ease:'power3.out',delay:.7});
+gsap.from('.arch',{rotateY:-38,opacity:0,duration:1.4,ease:'power3.out',delay:.5,transformPerspective:900});
+gsap.to('.hero .arch img',{scale:1.1,duration:7,yoyo:true,repeat:-1,ease:'sine.inOut'});}
 </script>
 </body>
 </html>
