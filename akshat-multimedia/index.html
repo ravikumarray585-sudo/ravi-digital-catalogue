@@ -105,6 +105,9 @@ section{padding:64px 18px;max-width:1080px;margin:0 auto}
 .pkg .icon{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;margin-bottom:16px;transform:translateZ(38px);
   background:linear-gradient(135deg,#fce7f3,#fef3c7);box-shadow:0 14px 26px rgba(219,39,119,.22)}
 .pkg .icon svg{width:42px;height:42px}
+.pkg .photo{width:100%;height:190px;object-fit:cover;border-radius:18px;margin-bottom:16px;transform:translateZ(30px);box-shadow:0 14px 26px rgba(219,39,119,.22)}
+.slide .disc img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dot img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .pkg h3{font-size:26px;transform:translateZ(26px)}
 .pkg p{font-size:14px;line-height:1.6;color:#9d174d;margin:8px 0 16px;transform:translateZ(18px)}
 .pkg .price{font-size:21px;font-weight:800;color:var(--pink);transform:translateZ(30px)}
@@ -289,7 +292,7 @@ const ICONS={
  ring:'<svg viewBox="0 0 24 24" fill="none" stroke="#A16207" stroke-width="1.6"><circle cx="12" cy="15" r="6"/><path d="M9 9L7 4h10L15 9M7 4l5 5 5-5" stroke="#DB2777"/></svg>',
  handy:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="3" y="8" width="14" height="9" rx="2"/><path d="M17 11l4-2v7l-4-2" stroke="#A16207"/><path d="M7 8V5h6v3"/></svg>'
 };
-const PKGS=[
+const DEFAULT_PKGS=[
  {icon:'album',word:'ALBUM',name:'Karizma Album',price:25000,bg:'#FDF2F8',desc:'Premium Karizma album me shaadi ki har khoobsurat photo, saalo tak surakshit yaad.'},
  {icon:'video',word:'FULL HD',name:'Full HD Videography',price:30000,bg:'#FFF7ED',desc:'Poori shaadi ki Full HD video, saaf awaaz aur khoobsurat editing ke saath.'},
  {icon:'drone',word:'DRONE',name:'Drone Camera 4K',price:15000,bg:'#EFF6FF',desc:'Aasmaan se 4K Ultra HD nazara — baraat aur venue ka shaandaar aerial shot.'},
@@ -297,6 +300,33 @@ const PKGS=[
  {icon:'ring',word:'ENGAGE',name:'Engagement Shoot',price:15000,bg:'#FDF2F8',desc:'Sagai ke khaas palon ka romantic photo aur video shoot.'},
  {icon:'handy',word:'HD CAM',name:'HD / Handy Camera',price:18000,bg:'#ECFDF5',desc:'HD handy camera se poore program ki video recording, koi pal chhoote nahi.'}
 ];
+const ICONKEYS=['album','video','drone','dslr','ring','handy'];
+const BGS=['#FDF2F8','#FFF7ED','#EFF6FF','#F5F3FF','#ECFDF5','#FEF9C3'];
+function loadPkgs(){
+  try{
+    const raw=localStorage.getItem('akshat_admin_pkgs');
+    if(raw){
+      const arr=JSON.parse(raw);
+      if(Array.isArray(arr)&&arr.length){
+        return arr.filter(p=>p&&p.name).map((p,i)=>{
+          const d=DEFAULT_PKGS.find(x=>x.name.toLowerCase()===String(p.name).trim().toLowerCase())||{};
+          return {
+            icon:d.icon||ICONKEYS[i%ICONKEYS.length],
+            word:d.word||String(p.name).trim().split(/\s+/)[0].toUpperCase().slice(0,8),
+            name:String(p.name),
+            price:Number(p.price)||0,
+            bg:d.bg||BGS[i%BGS.length],
+            desc:p.desc||d.desc||'Is package ki jaankari aur booking ke liye phone ya WhatsApp karo.',
+            photo:p.photo||''
+          };
+        });
+      }
+    }
+  }catch(e){}
+  return DEFAULT_PKGS;
+}
+const PKGS=loadPkgs();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NUMBERS=['9812066955','9816821711','9844323224','9824896926'];
 const fmt=n=>'Rs '+n.toLocaleString('en-IN')+' se shuru';
 
@@ -304,10 +334,10 @@ const fmt=n=>'Rs '+n.toLocaleString('en-IN')+' se shuru';
 const stage=document.getElementById('stage'),dots=document.getElementById('dots');
 PKGS.forEach((p,i)=>{
   const s=document.createElement('div');s.className='slide'+(i===0?' active':'');
-  s.innerHTML=`<div class="disc">${ICONS[p.icon]}</div><span class="chip c1">4K Quality</span><span class="chip c2">${fmt(p.price)}</span><span class="chip c3">Sabaila</span>`;
+  s.innerHTML=`<div class="disc">${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}">`:ICONS[p.icon]}</div><span class="chip c1">4K Quality</span><span class="chip c2">${fmt(p.price)}</span><span class="chip c3">Sabaila</span>`;
   stage.appendChild(s);
   const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label',p.name);
-  d.innerHTML=ICONS[p.icon];d.onclick=()=>go(i);dots.appendChild(d);
+  d.innerHTML=p.photo?`<img src="${p.photo}" alt="">`:ICONS[p.icon];d.onclick=()=>go(i);dots.appendChild(d);
 });
 let cur=0,timer;
 function go(i){
@@ -332,16 +362,16 @@ hero.addEventListener('mouseup',e=>{if(mx===null)return;const dx=e.clientX-mx;if
 go(0);
 
 /* marquee */
-const words=['KARIZMA ALBUM','FULL HD VIDEOGRAPHY','DRONE CAMERA 4K','DSLR CAMERA','ENGAGEMENT SHOOT','HD CAMERA','SABAILA HANUMAN CHOWK'];
-document.getElementById('mtrack').innerHTML=(words.concat(words)).map(w=>`<span>✦ ${w}</span>`).join('');
+const words=PKGS.map(p=>p.name.toUpperCase()).concat(['SABAILA HANUMAN CHOWK']);
+document.getElementById('mtrack').innerHTML=(words.concat(words)).map(w=>`<span>✦ ${esc(w)}</span>`).join('');
 
 /* package cards */
 const grid=document.getElementById('pkgGrid'),sel=document.getElementById('fpkg');
 PKGS.forEach(p=>{
   const c=document.createElement('article');c.className='pkg reveal';
-  c.innerHTML=`<div class="icon">${ICONS[p.icon]}</div><h3>${p.name}</h3><p>${p.desc}</p>
+  c.innerHTML=`${p.photo?`<img class="photo" src="${p.photo}" alt="${esc(p.name)}">`:`<div class="icon">${ICONS[p.icon]}</div>`}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
     <div class="price">Rs ${p.price.toLocaleString('en-IN')} <small>se shuru</small></div>
-    <a class="book" href="#booking" data-pkg="${p.name}">Ye Package Book Karo</a>`;
+    <a class="book" href="#booking" data-pkg="${esc(p.name)}">Ye Package Book Karo</a>`;
   grid.appendChild(c);
   const o=document.createElement('option');o.textContent=`${p.name} — ${fmt(p.price)}`;o.value=p.name;sel.appendChild(o);
 });

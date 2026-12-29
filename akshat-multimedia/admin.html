@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+.pkg .thumb{width:74px;height:74px;border-radius:16px;object-fit:cover;border:2px solid var(--border);flex:none;background:#fce7f3}
+.pkg .nophoto{width:74px;height:74px;border-radius:16px;border:2px dashed var(--pink2);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;color:var(--pink);flex:none;background:#fff7fb;padding:4px}
+.photobtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:999px;background:#fce7f3;color:var(--pink);font-weight:800;font-size:14px;cursor:pointer;border:2px solid var(--border)}
+.photobtn:active{transform:scale(.97)}
+input[type=file].hiddenfile{display:none}
+.pkg input.pname{flex:1;font-weight:700;font-size:15px;padding:12px}
+.saved{color:var(--green);font-weight:800;font-size:14px;margin-top:10px;min-height:18px}
+.big-note{background:#fdf2f8;border:2px solid var(--pink2);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.65;margin-bottom:16px}
+.big-note b{color:var(--pink)}
+#newPreview{width:110px;height:110px;border-radius:18px;object-fit:cover;border:2px solid var(--border);margin-top:12px;display:none}
+
 :root{--pink:#DB2777;--pink2:#F472B6;--gold:#A16207;--gold2:#D4A017;--bg:#FDF2F8;--ink:#831843;--card:#fff;--border:#FBCFE8;--green:#16a34a}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);padding:20px 16px 60px;max-width:560px;margin:0 auto}
@@ -63,10 +74,12 @@ input:focus{outline:none;border-color:var(--pink)}
 
 <!-- Admin panel -->
 <div id="panel" class="hidden">
+  <div class="big-note"><b>Samajh lo:</b> Naya package aur photo pehle <b>is phone par</b> dikhega — is phone par customer website khologe to naya package turant dikh jayega. <b>Sab customer ko dikhane ke liye</b> neeche wala hara WhatsApp button dabakar Ravi ko bhejo, Ravi website par update kar dega. <b>Photo bhi WhatsApp par alag se bhejni hai.</b></div>
   <div class="card">
     <h2 style="font-family:'Cormorant Infant',serif;font-size:26px;margin-bottom:6px">Package aur Price</h2>
-    <p class="hint">Price badalna hai to number badal do. Naya package neeche se add karo. Galat package ko Delete dabakar hata do.</p>
+    <p class="hint">Naam ya price badalna hai to badal do. Har package ke neeche <b>Photo Lagao</b> button hai — phone gallery se photo chuno. Naya package neeche se add karo. Galat package ko Delete dabakar hata do. Sab is phone par apne aap save ho jata hai.</p>
     <div id="pkgList" style="margin-top:16px"></div>
+    <div class="saved" id="savedMsg"></div>
   </div>
 
   <div class="card">
@@ -75,13 +88,17 @@ input:focus{outline:none;border-color:var(--pink)}
     <input type="text" id="newName" placeholder="Jaise: Pre-Wedding Shoot">
     <label for="newPrice">Price (Rs)</label>
     <input type="number" id="newPrice" inputmode="numeric" placeholder="Jaise: 20000">
+    <label>Package ki Photo (gallery se chuno)</label>
+    <label class="photobtn" for="newPhoto">Photo Chuno</label>
+    <input type="file" id="newPhoto" class="hiddenfile" accept="image/*">
+    <img id="newPreview" alt="Naye package ki photo">
     <div class="err" id="addErr"></div>
     <button class="btn btn-gold" id="addBtn">+ Package Add Karo</button>
   </div>
 
   <div class="card">
-    <p class="hint">Price badal liya? Ab neeche wala button dabao. WhatsApp khulega, Ravi ko saare naye price chale jayenge. Ravi website par price update kar dega.</p>
-    <button class="btn btn-green" id="sendBtn">Price Ravi ko WhatsApp par Bhejo</button>
+    <p class="hint">Package / price / photo badal liya? Ab neeche wala button dabao. WhatsApp khulega, Ravi ko saare package aur naye price chale jayenge. <b>Photo is message ke saath nahi jayegi — photo WhatsApp par alag se bhejni hai.</b> Ravi website par sab update kar dega, tab sab customer ko dikhega.</p>
+    <button class="btn btn-green" id="sendBtn">Package + Price Ravi ko WhatsApp par Bhejo</button>
   </div>
 </div>
 
@@ -100,7 +117,30 @@ function loadPkgs(){
   try{var s=localStorage.getItem(PKG_KEY);if(s){var p=JSON.parse(s);if(Array.isArray(p)&&p.length)return p;}}catch(e){}
   return JSON.parse(JSON.stringify(DEFAULT_PKGS));
 }
-function savePkgs(){try{localStorage.setItem(PKG_KEY,JSON.stringify(pkgs));}catch(e){}}
+function savePkgs(){
+  try{localStorage.setItem(PKG_KEY,JSON.stringify(pkgs));
+    var m=document.getElementById('savedMsg');if(m)m.textContent='Save ho gaya is phone par. Customer website is phone par khologe to naya package dikhega.';
+    return true;
+  }catch(e){
+    var m2=document.getElementById('savedMsg');if(m2)m2.textContent='';
+    alert('Photo bahut badi hai, phone me jagah kam pad gayi. Chhoti photo chuno ya purani photo hatao.');
+    return false;
+  }
+}
+function readPhoto(file,cb){
+  if(!file){cb('');return;}
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){
+    URL.revokeObjectURL(url);
+    var max=900,w=img.width,h=img.height;
+    if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    cb(c.toDataURL('image/jpeg',0.72));
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);alert('Ye photo nahi khuli. Dusri photo chuno.');cb('');};
+  img.src=url;
+}
 var pkgs=loadPkgs();
 var hasPw=!!localStorage.getItem(PW_KEY);
 if(hasPw){
@@ -135,16 +175,30 @@ function render(){
   var list=document.getElementById('pkgList');list.innerHTML='';
   pkgs.forEach(function(p,i){
     var d=document.createElement('div');d.className='pkg';
-    d.innerHTML='<div class="row"><div class="name"></div>'+
+    var photoHtml=p.photo?'<img class="thumb" alt="">':'<div class="nophoto">Photo<br>nahi hai</div>';
+    d.innerHTML='<div class="row">'+photoHtml+
+      '<input class="pname" type="text" aria-label="Package ka naam">'+
+      '</div>'+
+      '<div class="row" style="margin-top:10px"><span class="hint" style="flex:1">Price Rs</span>'+
       '<input class="price" type="number" inputmode="numeric" aria-label="Price Rs">'+
       '<button class="del" type="button">Delete</button></div>'+
-      '<div class="hint" style="margin-top:6px">Customer ko dikhega: Rs <span class="show"></span> se shuru</div>';
-    d.querySelector('.name').textContent=p.name;
+      '<div class="hint" style="margin-top:6px">Customer ko dikhega: Rs <span class="show"></span> se shuru</div>'+
+      '<div style="margin-top:10px"><label class="photobtn">Photo Lagao / Badlo<input type="file" class="hiddenfile photofile" accept="image/*"></label></div>';
+    if(p.photo)d.querySelector('img.thumb').src=p.photo;
+    var nameInp=d.querySelector('input.pname');nameInp.value=p.name;
+    nameInp.addEventListener('input',function(){pkgs[i].name=nameInp.value;savePkgs();});
     var inp=d.querySelector('input.price');inp.value=p.price;
     d.querySelector('.show').textContent=fmt(p.price);
     inp.addEventListener('input',function(){
       pkgs[i].price=Number(inp.value)||0;savePkgs();
       d.querySelector('.show').textContent=fmt(pkgs[i].price);
+    });
+    d.querySelector('.photofile').addEventListener('change',function(e){
+      readPhoto(e.target.files[0],function(data){
+        if(!data)return;
+        var old=pkgs[i].photo;pkgs[i].photo=data;
+        if(savePkgs()){render();}else{pkgs[i].photo=old;}
+      });
     });
     d.querySelector('.del').addEventListener('click',function(){
       if(confirm(p.name+' package hata dein?')){pkgs.splice(i,1);savePkgs();render();}
@@ -153,6 +207,14 @@ function render(){
   });
   if(!pkgs.length)list.innerHTML='<p class="hint">Koi package nahi hai. Neeche se naya package add karo.</p>';
 }
+var newPhotoData='';
+document.getElementById('newPhoto').addEventListener('change',function(e){
+  readPhoto(e.target.files[0],function(data){
+    newPhotoData=data;
+    var pv=document.getElementById('newPreview');
+    if(data){pv.src=data;pv.style.display='block';}else{pv.style.display='none';}
+  });
+});
 document.getElementById('addBtn').addEventListener('click',function(){
   var name=document.getElementById('newName').value.trim();
   var price=Number(document.getElementById('newPrice').value)||0;
@@ -160,15 +222,27 @@ document.getElementById('addBtn').addEventListener('click',function(){
   if(!name){err.textContent='Package ka naam likho.';return;}
   if(price<=0){err.textContent='Price likho, jaise 20000.';return;}
   err.textContent='';
-  pkgs.push({name:name,price:price});savePkgs();render();
+  var pkg={name:name,price:price};
+  if(newPhotoData)pkg.photo=newPhotoData;
+  pkgs.push(pkg);
+  if(!savePkgs()){pkgs.pop();return;}
+  render();
   document.getElementById('newName').value='';
   document.getElementById('newPrice').value='';
+  document.getElementById('newPhoto').value='';
+  newPhotoData='';
+  document.getElementById('newPreview').style.display='none';
   window.scrollTo({top:0,behavior:'smooth'});
+  alert('Package add ho gaya. Is phone par customer website khologe to dikhega. Sab customer ko dikhane ke liye neeche wala hara WhatsApp button dabakar Ravi ko bhejo, photo bhi WhatsApp par alag se bhejo.');
 });
 document.getElementById('sendBtn').addEventListener('click',function(){
-  var lines=['Namaste Ravi, Akshat Multimedia House website par ye naye price update kar do:',''];
-  pkgs.forEach(function(p,i){lines.push((i+1)+'. '+p.name+' - Rs '+fmt(p.price)+' se shuru');});
-  lines.push('','Dhanyabad.');
+  var lines=['Namaste Ravi, main Akshat Multimedia House se hoon.','Website par ye package aur price update kar do, taaki sab customer ko dikhe:',''];
+  pkgs.forEach(function(p,i){
+    lines.push((i+1)+'. '+p.name+' - Rs '+fmt(p.price)+' se shuru'+(p.photo?' (photo hai, alag se bhej raha hoon)':''));
+  });
+  lines.push('');
+  lines.push('Note: Package ki photo is message ke saath nahi aati, photo main WhatsApp par alag se bhej raha hoon. Photo milne par website par package ke saath laga dena.');
+  lines.push('Update ho jaye to mujhe bata dena. Dhanyabad.');
   var url='https://wa.me/9779822471822?text='+encodeURIComponent(lines.join('\n'));
   window.open(url,'_blank');
 });
