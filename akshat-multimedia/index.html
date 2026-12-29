@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Akshat Multimedia House — Wedding Videography, Sabaila</title>
+<meta name="description" content="Akshat Multimedia House presents Sunil Videography and Mixing Lab, Sabaila (Hanuman Chowk). We Make Your Wedding Memorable. Karizma Album, Full HD Videography, Drone Camera 4K, DSLR Camera, Engagement Shoot, HD Camera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#DB2777; --pink2:#F472B6; --gold:#A16207; --gold2:#D4A017;
+  --bg:#FDF2F8; --ink:#831843; --card:#ffffff; --border:#FBCFE8;
+  --hero-bg:#FDF2F8;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:'Cormorant Infant',serif}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:rgba(253,242,248,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Great Vibes',cursive;font-size:24px;
+  background:linear-gradient(135deg,var(--pink),var(--gold2));box-shadow:0 6px 18px rgba(219,39,119,.4)}
+.logo b{display:block;font-family:'Cormorant Infant',serif;font-size:19px;line-height:1}
+.logo small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.callbtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--pink),#be185d);color:#fff;
+  padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;min-height:44px;box-shadow:0 8px 20px rgba(219,39,119,.35)}
+.callbtn:active{transform:scale(.96)}
+
+/* ---------- hero / swipe showcase ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:110px 18px 40px;background:var(--hero-bg);transition:background .8s ease;overflow:hidden;touch-action:pan-y}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.hero::before{width:340px;height:340px;background:var(--pink2);top:-90px;left:-90px;animation:drift 9s ease-in-out infinite alternate}
+.hero::after{width:300px;height:300px;background:#fde68a;bottom:-70px;right:-70px;animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,34px) scale(1.15)}}
+.bigword{position:absolute;top:16%;left:50%;transform:translateX(-50%);font-family:'Montserrat',sans-serif;font-weight:800;
+  font-size:clamp(64px,17vw,190px);letter-spacing:2px;color:transparent;-webkit-text-stroke:2px rgba(131,24,67,.20);
+  white-space:nowrap;pointer-events:none;transition:opacity .35s;z-index:0}
+.hero .inner{position:relative;z-index:2;max-width:760px}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
+.hero .script{font-size:clamp(44px,11vw,84px);color:var(--pink);line-height:1.05;text-shadow:0 4px 24px rgba(219,39,119,.25)}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:6px 0 8px}
+.hero p.sub{font-family:'Cormorant Infant',serif;font-size:clamp(18px,4.6vw,24px);font-style:italic;color:#9d174d}
+.stage{position:relative;width:min(420px,88vw);height:300px;margin:26px auto 6px;perspective:900px}
+.slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:rotateY(38deg) translateX(70px) scale(.92);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1);pointer-events:none}
+.slide.active{opacity:1;transform:rotateY(0) translateX(0) scale(1);pointer-events:auto}
+.slide .disc{width:238px;height:238px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 32% 28%,#fff 0%,rgba(255,255,255,.55) 34%,rgba(255,255,255,.12) 68%);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 34px 60px rgba(131,24,67,.28),inset 0 2px 14px rgba(255,255,255,.9);
+  backdrop-filter:blur(6px);animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.slide .disc svg{width:118px;height:118px;filter:drop-shadow(0 16px 22px rgba(131,24,67,.35))}
+.chip{position:absolute;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);
+  border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);box-shadow:0 12px 26px rgba(131,24,67,.18);animation:bob 5s ease-in-out infinite}
+.chip.c1{top:16px;left:-4px}.chip.c2{bottom:34px;right:-6px;animation-delay:1.2s}.chip.c3{top:52%;left:-16px;animation-delay:2s}
+.svcname{font-family:'Cormorant Infant',serif;font-size:clamp(28px,7vw,40px);font-weight:700;min-height:48px}
+.svcprice{display:inline-block;margin-top:4px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;font-weight:800;
+  padding:8px 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px rgba(161,98,7,.35)}
+.dots{display:flex;gap:10px;justify-content:center;margin:20px 0 4px;flex-wrap:wrap}
+.dot{width:52px;height:52px;border-radius:50%;border:2px solid transparent;background:rgba(255,255,255,.75);cursor:pointer;
+  display:grid;place-items:center;transition:.3s;box-shadow:0 8px 18px rgba(131,24,67,.15)}
+.dot svg{width:26px;height:26px}
+.dot.on{border-color:var(--pink);transform:scale(1.14);background:#fff}
+.swipehint{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#be185d;font-weight:700;margin-top:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.badge{position:absolute;top:92px;right:14px;width:104px;height:104px;z-index:3}
+.badge .ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge .core{position:absolute;inset:24px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--gold2));font-weight:800;font-size:12px;line-height:1.15;box-shadow:0 14px 28px rgba(219,39,119,.4)}
+.herocta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:15px;min-height:52px;transition:.25s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,var(--pink),#be185d);color:#fff;box-shadow:0 14px 30px rgba(219,39,119,.4)}
+.btn.ghost{background:rgba(255,255,255,.8);border:2px solid var(--pink);color:var(--pink)}
+
+/* ---------- marquee ---------- */
+.marquee{background:linear-gradient(90deg,var(--pink),var(--gold2),var(--pink));color:#fff;overflow:hidden;padding:12px 0;transform:rotate(-1deg) scale(1.02)}
+.marquee .track{display:flex;gap:44px;white-space:nowrap;font-weight:800;letter-spacing:2px;font-size:14px;animation:scroll 22s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:64px 18px;max-width:1080px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head .script{font-size:44px;color:var(--pink)}
+.sec-head h2{font-size:clamp(30px,7vw,44px)}
+.sec-head p{color:#9d174d;font-family:'Cormorant Infant',serif;font-size:19px;font-style:italic}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* packages */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;perspective:1000px}
+.pkg{background:linear-gradient(160deg,#fff, #fff7fb);border:1px solid var(--border);border-radius:26px;padding:26px 22px;position:relative;
+  box-shadow:0 18px 38px rgba(131,24,67,.12);transform-style:preserve-3d;transition:box-shadow .3s;will-change:transform}
+.pkg::before{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(135deg,rgba(244,114,182,.16),transparent 45%,rgba(212,160,23,.14));pointer-events:none}
+.pkg .icon{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;margin-bottom:16px;transform:translateZ(38px);
+  background:linear-gradient(135deg,#fce7f3,#fef3c7);box-shadow:0 14px 26px rgba(219,39,119,.22)}
+.pkg .icon svg{width:42px;height:42px}
+.pkg h3{font-size:26px;transform:translateZ(26px)}
+.pkg p{font-size:14px;line-height:1.6;color:#9d174d;margin:8px 0 16px;transform:translateZ(18px)}
+.pkg .price{font-size:21px;font-weight:800;color:var(--pink);transform:translateZ(30px)}
+.pkg .price small{font-size:12px;color:var(--gold);font-weight:700}
+.pkg .book{margin-top:16px;display:inline-flex;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,var(--pink),#be185d);
+  color:#fff;font-weight:800;font-size:14px;min-height:46px;align-items:center;transform:translateZ(30px)}
+
+/* promo */
+.promo{max-width:none;background:linear-gradient(135deg,#831843,#be185d 55%,var(--gold));color:#fff;text-align:center;position:relative;overflow:hidden}
+.promo .script{font-size:52px;color:#fde68a}
+.promo h2{font-size:clamp(30px,7vw,46px);margin-bottom:10px}
+.promo p{max-width:620px;margin:0 auto 24px;line-height:1.7;font-size:15px}
+.counters{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:30px}
+.counters div b{font-family:'Cormorant Infant',serif;font-size:44px;display:block;color:#fde68a}
+.counters div span{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/5;box-shadow:0 16px 32px rgba(131,24,67,.18);transform-style:preserve-3d}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.1)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:14px;
+  background:linear-gradient(transparent,rgba(131,24,67,.85))}
+
+/* booking */
+.book-wrap{background:#fff;border:1px solid var(--border);border-radius:28px;padding:30px 24px;box-shadow:0 24px 50px rgba(131,24,67,.14)}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:15px;border:2px solid var(--border);border-radius:14px;font-size:16px;font-family:inherit;background:#fff7fb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
+.submit{width:100%;margin-top:24px;padding:17px;border:none;border-radius:999px;cursor:pointer;color:#fff;font-weight:800;font-size:16px;
+  background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 14px 30px rgba(18,140,126,.35)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.phone{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;min-height:60px;
+  font-weight:800;box-shadow:0 12px 26px rgba(131,24,67,.1)}
+.phone .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--gold2));color:#fff;flex:none}
+footer{text-align:center;padding:44px 18px 30px;background:#831843;color:#fbcfe8}
+footer .script{font-size:42px;color:#fde68a}
+footer p{font-size:13px;line-height:1.8}
+
+/* bottom nav + whatsapp */
+.bottomnav{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-around;padding:8px 4px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;box-shadow:0 18px 40px rgba(131,24,67,.25)}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#9d174d;min-width:56px;min-height:48px;justify-content:center;border-radius:16px}
+.bottomnav a svg{width:23px;height:23px}
+.bottomnav a:active{background:#fce7f3;color:var(--pink)}
+.wa{position:fixed;right:16px;bottom:96px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 16px 34px rgba(18,140,126,.45);animation:bob 3.4s ease-in-out infinite}
+.wa svg{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home"><span class="mark">A</span><span><b>Akshat Multimedia</b><small>House • Sabaila</small></span></a>
+  <a class="callbtn" href="tel:+9779812066955">Call Now</a>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="bigword" id="bigword">ALBUM</div>
+  <div class="badge" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <text font-size="10.5" font-weight="800" letter-spacing="2.5" fill="#A16207"><textPath href="#circ">BOOK NOW • WEDDING SEASON • BOOK NOW •</textPath></text></svg>
+    <div class="core">Book<br>Now</div>
+  </div>
+  <div class="inner">
+    <div class="eyebrow">Sunil Videography &amp; Mixing Lab</div>
+    <div class="script">Akshat Multimedia House</div>
+    <h1>We Make Your Wedding Memorable</h1>
+    <p class="sub">Sabaila (Hanuman Chowk) — shaadi, engagement aur har khaas pal ki khoobsurat yaadein</p>
+
+    <div class="stage" id="stage"></div>
+    <div class="svcname" id="svcname"></div>
+    <div><span class="svcprice" id="svcprice"></span></div>
+    <div class="dots" id="dots"></div>
+    <div class="swipehint">← Swipe karke package dekho →</div>
+
+    <div class="herocta">
+      <a class="btn primary" href="#booking">Abhi Booking Karo</a>
+      <a class="btn ghost" href="#packages">Saare Package</a>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mtrack"></div></div>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="sec-head reveal">
+    <div class="script">Hamare Package</div>
+    <h2>Wedding Packages &amp; Price</h2>
+    <p>Har package ki shuruaati price — final price date aur kaam ke hisaab se phone par tay hogi</p>
+  </div>
+  <div class="grid" id="pkgGrid"></div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div class="reveal">
+    <div class="script">Shaadi ka Season</div>
+    <h2>Apni Date Aaj Hi Book Karo</h2>
+    <p>Shaadi ke season me achhi date jaldi bhar jaati hai. Drone, DSLR, Full HD video aur Karizma Album — ek hi jagah, Sabaila Hanuman Chowk par. Phone ya WhatsApp par date confirm karo.</p>
+    <a class="btn primary" style="background:#fff;color:var(--pink)" href="#booking">Booking ke liye Message Karo</a>
+    <div class="counters">
+      <div><b data-count="6">0</b><span>Package</span></div>
+      <div><b data-count="4">0</b><span>Phone Number</span></div>
+      <div><b data-count="4">0</b><span>K Camera</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-head reveal">
+    <div class="script">Jhalak</div>
+    <h2>Hamara Kaam, Hamari Pehchan</h2>
+    <p>Camera, drone aur album — har pal ko khaas banane ke liye</p>
+  </div>
+  <div class="gal">
+    <figure class="reveal"><img loading="lazy" alt="Wedding video camera" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=80&auto=format&fit=crop"><figcaption>Full HD Videography</figcaption></figure>
+    <figure class="reveal"><img loading="lazy" alt="Drone camera in sky" src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=700&q=80&auto=format&fit=crop"><figcaption>Drone Camera 4K</figcaption></figure>
+    <figure class="reveal"><img loading="lazy" alt="DSLR camera lens" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&q=80&auto=format&fit=crop"><figcaption>DSLR Camera</figcaption></figure>
+    <figure class="reveal"><img loading="lazy" alt="Wedding rings" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80&auto=format&fit=crop"><figcaption>Engagement Shoot</figcaption></figure>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="sec-head reveal">
+    <div class="script">Booking</div>
+    <h2>Apni Date Book Karo</h2>
+    <p>Form bharo, seedha WhatsApp par message jayega</p>
+  </div>
+  <div class="book-wrap reveal">
+    <form id="bookForm">
+      <label for="fname">Aapka Naam</label>
+      <input id="fname" required placeholder="Naam likho" autocomplete="name">
+      <label for="fphone">Mobile Number</label>
+      <input id="fphone" required inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel">
+      <label for="fdate">Shaadi / Program ki Date</label>
+      <input id="fdate" type="date">
+      <label for="fpkg">Package Chuno</label>
+      <select id="fpkg"></select>
+      <label for="fmsg">Kuch aur batana hai?</label>
+      <textarea id="fmsg" rows="3" placeholder="Jagah, samay, koi khaas baat..."></textarea>
+      <button class="submit" type="submit">WhatsApp Par Booking Bhejo</button>
+    </form>
+  </div>
+
+  <div class="sec-head reveal" style="margin-top:52px">
+    <div class="script">Sampark</div>
+    <h2>Phone / WhatsApp</h2>
+    <p>Akshat Multimedia House, Sabaila (Hanuman Chowk)</p>
+  </div>
+  <div class="phones" id="phones"></div>
+</section>
+
+<footer>
+  <div class="script">Akshat Multimedia House</div>
+  <p>Sunil Videography &amp; Mixing Lab<br>Sabaila (Hanuman Chowk), Dhanusha<br>We Make Your Wedding Memorable</p>
+</footer>
+
+<a class="wa" href="https://wa.me/9779812066955?text=Namaste%2C%20mujhe%20wedding%20booking%20ki%20jaankari%20chahiye" aria-label="WhatsApp par message karo">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<nav class="bottomnav" aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Package</a>
+  <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg>Gallery</a>
+  <a href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking</a>
+  <a href="tel:+9779812066955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+</nav>
+
+<script>
+const ICONS={
+ album:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16M8 3v18" stroke="#A16207"/><circle cx="14" cy="13" r="3" stroke="#A16207"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-3v10l-7-3" stroke="#A16207"/><circle cx="8.5" cy="12" r="2.6" stroke="#A16207"/></svg>',
+ drone:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><rect x="9" y="9" width="6" height="6" rx="2" stroke="#A16207"/><path d="M6.5 6.5L9 9M17.5 6.5L15 9M6.5 17.5L9 15M17.5 17.5L15 15"/></svg>',
+ dslr:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7" stroke="#A16207"/><circle cx="12" cy="13.5" r="3.6" stroke="#A16207"/><circle cx="12" cy="13.5" r="1.4"/></svg>',
+ ring:'<svg viewBox="0 0 24 24" fill="none" stroke="#A16207" stroke-width="1.6"><circle cx="12" cy="15" r="6"/><path d="M9 9L7 4h10L15 9M7 4l5 5 5-5" stroke="#DB2777"/></svg>',
+ handy:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="3" y="8" width="14" height="9" rx="2"/><path d="M17 11l4-2v7l-4-2" stroke="#A16207"/><path d="M7 8V5h6v3"/></svg>'
+};
+const PKGS=[
+ {icon:'album',word:'ALBUM',name:'Karizma Album',price:25000,bg:'#FDF2F8',desc:'Premium Karizma album me shaadi ki har khoobsurat photo, saalo tak surakshit yaad.'},
+ {icon:'video',word:'FULL HD',name:'Full HD Videography',price:30000,bg:'#FFF7ED',desc:'Poori shaadi ki Full HD video, saaf awaaz aur khoobsurat editing ke saath.'},
+ {icon:'drone',word:'DRONE',name:'Drone Camera 4K',price:15000,bg:'#EFF6FF',desc:'Aasmaan se 4K Ultra HD nazara — baraat aur venue ka shaandaar aerial shot.'},
+ {icon:'dslr',word:'DSLR',name:'DSLR Camera',price:20000,bg:'#F5F3FF',desc:'DSLR se saaf, chamakti hui photo — har rasam, har muskurahat perfect.'},
+ {icon:'ring',word:'ENGAGE',name:'Engagement Shoot',price:15000,bg:'#FDF2F8',desc:'Sagai ke khaas palon ka romantic photo aur video shoot.'},
+ {icon:'handy',word:'HD CAM',name:'HD / Handy Camera',price:18000,bg:'#ECFDF5',desc:'HD handy camera se poore program ki video recording, koi pal chhoote nahi.'}
+];
+const NUMBERS=['9812066955','9816821711','9844323224','9824896926'];
+const fmt=n=>'Rs '+n.toLocaleString('en-IN')+' se shuru';
+
+/* hero slides */
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+PKGS.forEach((p,i)=>{
+  const s=document.createElement('div');s.className='slide'+(i===0?' active':'');
+  s.innerHTML=`<div class="disc">${ICONS[p.icon]}</div><span class="chip c1">4K Quality</span><span class="chip c2">${fmt(p.price)}</span><span class="chip c3">Sabaila</span>`;
+  stage.appendChild(s);
+  const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label',p.name);
+  d.innerHTML=ICONS[p.icon];d.onclick=()=>go(i);dots.appendChild(d);
+});
+let cur=0,timer;
+function go(i){
+  cur=(i+PKGS.length)%PKGS.length;
+  document.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('active',j===cur));
+  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===cur));
+  const p=PKGS[cur];
+  document.getElementById('bigword').textContent=p.word;
+  document.getElementById('svcname').textContent=p.name;
+  document.getElementById('svcprice').textContent=fmt(p.price);
+  document.querySelector('.hero').style.setProperty('--hero-bg',p.bg);
+  restart();
+}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(cur+1),4200)}
+let tx=null;
+const hero=document.querySelector('.hero');
+hero.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>42)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+let mx=null;
+hero.addEventListener('mousedown',e=>mx=e.clientX);
+hero.addEventListener('mouseup',e=>{if(mx===null)return;const dx=e.clientX-mx;if(Math.abs(dx)>42)go(cur+(dx<0?1:-1));mx=null});
+go(0);
+
+/* marquee */
+const words=['KARIZMA ALBUM','FULL HD VIDEOGRAPHY','DRONE CAMERA 4K','DSLR CAMERA','ENGAGEMENT SHOOT','HD CAMERA','SABAILA HANUMAN CHOWK'];
+document.getElementById('mtrack').innerHTML=(words.concat(words)).map(w=>`<span>✦ ${w}</span>`).join('');
+
+/* package cards */
+const grid=document.getElementById('pkgGrid'),sel=document.getElementById('fpkg');
+PKGS.forEach(p=>{
+  const c=document.createElement('article');c.className='pkg reveal';
+  c.innerHTML=`<div class="icon">${ICONS[p.icon]}</div><h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="price">Rs ${p.price.toLocaleString('en-IN')} <small>se shuru</small></div>
+    <a class="book" href="#booking" data-pkg="${p.name}">Ye Package Book Karo</a>`;
+  grid.appendChild(c);
+  const o=document.createElement('option');o.textContent=`${p.name} — ${fmt(p.price)}`;o.value=p.name;sel.appendChild(o);
+});
+document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>sel.value=a.dataset.pkg));
+
+/* 3D tilt */
+document.querySelectorAll('.pkg').forEach(card=>{
+  const tilt=(x,y)=>{const r=card.getBoundingClientRect();
+    card.style.transform=`rotateY(${((x-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(y-r.top)/r.height)*16}deg) translateY(-4px)`};
+  card.addEventListener('mousemove',e=>tilt(e.clientX,e.clientY));
+  card.addEventListener('touchmove',e=>tilt(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  const reset=()=>card.style.transform='';
+  card.addEventListener('mouseleave',reset);card.addEventListener('touchend',reset);
+});
+
+/* phones */
+document.getElementById('phones').innerHTML=NUMBERS.map(n=>
+ `<a class="phone reveal" href="tel:+977${n}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>${n}</a>`).join('');
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(b=>{
+    const end=+b.dataset.count;let v=0;const t=setInterval(()=>{v++;b.textContent=v;if(v>=end)clearInterval(t)},160);
+  });
+  io.unobserve(e.target);
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* booking -> WhatsApp */
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const date=document.getElementById('fdate').value;
+  const pkg=sel.value;
+  const msg=document.getElementById('fmsg').value.trim();
+  const p=PKGS.find(x=>x.name===pkg);
+  let text=`Namaste, Akshat Multimedia House. Mujhe booking karni hai.\nNaam: ${name}\nMobile: ${phone}\nPackage: ${pkg} (${p?fmt(p.price):''})`;
+  if(date)text+=`\nDate: ${date}`;
+  if(msg)text+=`\nDetail: ${msg}`;
+  window.open('https://wa.me/9779812066955?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>
