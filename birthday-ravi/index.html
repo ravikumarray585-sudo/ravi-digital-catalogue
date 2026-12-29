@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ravi Ray — 24 December, Satoshar</title>
+<meta name="description" content="Birthday invitation — Ravi Ray, 24 December, Satoshar, Sabaila.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#101d42;--blue:#1d3a8f;--sky:#7fb2ff;--pink:#ff5d8f;--rose:#e75480;--gold:#c9971c;--gold2:#f2c94c;--cream:#fffaf0;--ink:#2b2b4f}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;background:linear-gradient(180deg,#0e1a3d,#1d3a8f 30%,#fff3f7 70%,#fffaf0);color:var(--ink);overflow-x:hidden;font-size:19px}
+body.locked{overflow:hidden;height:100vh}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.small{font-family:Poppins,sans-serif}
+section{position:relative;padding:70px 20px;text-align:center;overflow:hidden}
+.wrap{max-width:660px;margin:0 auto;position:relative;z-index:3}
+h2.title{font-size:54px;color:var(--rose);line-height:1.1}
+.divider{color:var(--gold);letter-spacing:8px;margin:14px 0;font-size:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.conf{position:absolute;top:-20px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.langbar{position:fixed;top:12px;right:12px;z-index:90;background:rgba(255,255,255,.92);border:1px solid var(--gold2);border-radius:99px;padding:4px;display:flex;gap:2px;box-shadow:0 4px 16px rgba(16,29,66,.35)}
+.langbar button{border:0;background:transparent;font-family:Poppins,sans-serif;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.langbar button.on{background:linear-gradient(135deg,var(--pink),var(--gold2));color:#fff}
+/* opening cover */
+#cover{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#2a4db3,#101d42 70%);transition:opacity .9s,visibility .9s}
+#cover.open{opacity:0;visibility:hidden}
+.stars{position:absolute;inset:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.balloon{position:absolute;font-size:52px;animation:floaty 4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+.cover-card{position:relative;z-index:2;width:min(92vw,430px);background:linear-gradient(165deg,#fffdf6,#ffeef4 55%,#fff6df);border:2px solid var(--gold2);border-radius:26px;padding:44px 28px 34px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:cardIn 1s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.cover-card .cake{font-size:64px;line-height:1;animation:floaty 3.4s ease-in-out infinite}
+.cover-card .kicker{font-family:Poppins,sans-serif;letter-spacing:5px;font-size:12px;color:var(--gold);font-weight:600;margin:14px 0 4px}
+.cover-card h1{font-size:64px;line-height:1.05;background:linear-gradient(120deg,var(--blue),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover-card .date{font-size:24px;color:var(--ink);margin-top:8px}
+.cover-card .place{font-family:Poppins,sans-serif;font-size:14px;color:#7a6a8a;margin-top:4px}
+.bow{position:relative;margin:26px auto 6px;width:150px;height:74px;cursor:pointer}
+.bow .loop{position:absolute;top:8px;width:66px;height:52px;border:3px solid var(--gold2);background:linear-gradient(135deg,#ffd9e6,#ff8fb3);transition:transform .8s,opacity .8s}
+.bow .loop.l{left:2px;border-radius:60% 10% 60% 10%;transform:rotate(-18deg)}
+.bow .loop.r{right:2px;border-radius:10% 60% 10% 60%;transform:rotate(18deg)}
+.bow .knot{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,var(--gold2) 60%,var(--gold));box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .8s,opacity .8s;z-index:2}
+.bow .tail{position:absolute;top:44px;width:14px;height:34px;background:linear-gradient(180deg,#ff8fb3,#e75480);transition:transform .8s,opacity .8s}
+.bow .tail.l{left:52px;transform:rotate(14deg);border-radius:0 0 8px 8px}
+.bow .tail.r{right:52px;transform:rotate(-14deg);border-radius:0 0 8px 8px}
+#cover.opening .bow .loop.l{transform:translate(-70px,-30px) rotate(-70deg);opacity:0}
+#cover.opening .bow .loop.r{transform:translate(70px,-30px) rotate(70deg);opacity:0}
+#cover.opening .bow .knot{transform:translateX(-50%) scale(0);opacity:0}
+#cover.opening .bow .tail{transform:translateY(40px);opacity:0}
+.pull{font-family:Poppins,sans-serif;font-size:13px;color:#9a7b2d;margin-top:12px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.skip{margin-top:14px;background:none;border:0;font-family:Poppins,sans-serif;font-size:13px;color:#9a8aa8;text-decoration:underline;cursor:pointer}
+/* hero */
+.hero{padding-top:110px;color:#fff}
+.hero .kicker{font-family:Poppins,sans-serif;letter-spacing:6px;font-size:13px;color:var(--gold2);font-weight:600}
+.hero h1{font-size:clamp(56px,14vw,92px);line-height:1.05;margin:10px 0;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.hero .date{font-size:28px;color:#ffe9a8}
+.hero .place{font-family:Poppins,sans-serif;font-size:15px;color:#dbe7ff;margin-top:6px}
+.arch{width:min(88vw,420px);margin:34px auto 0;border-radius:220px 220px 22px 22px;border:3px solid var(--gold2);padding:8px;background:rgba(255,255,255,.12);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.arch img{width:100%;height:480px;object-fit:cover;border-radius:212px 212px 16px 16px;display:block;animation:zoomSlow 14s ease-in-out infinite alternate}
+@keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.08)}}
+.arch{overflow:hidden}
+.btn{display:inline-block;margin-top:26px;background:linear-gradient(135deg,var(--pink),var(--gold2));color:#fff;font-family:Poppins,sans-serif;font-weight:600;font-size:16px;padding:15px 36px;border-radius:99px;text-decoration:none;box-shadow:0 14px 30px rgba(231,84,128,.45);transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+/* countdown */
+.count{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.count .box{width:76px;padding:16px 0 12px;border-radius:18px;background:linear-gradient(160deg,var(--navy),var(--blue));color:#fff;box-shadow:0 16px 34px rgba(16,29,66,.4);border:1px solid var(--gold2)}
+.count .num{font-size:38px;font-weight:700;line-height:1;color:var(--gold2)}
+.count .lab{font-family:Poppins,sans-serif;font-size:11px;letter-spacing:2px;margin-top:6px;color:#dbe7ff}
+.card{background:rgba(255,255,255,.92);border:1px solid #f0dcb0;border-radius:24px;padding:38px 28px;box-shadow:0 22px 50px rgba(91,42,110,.16);margin-top:26px;transition:transform .35s}
+.card:hover{transform:translateY(-5px) rotate(-.4deg)}
+.card p{font-size:21px;line-height:1.65}
+.big-date{font-size:44px;color:var(--blue);font-weight:700;line-height:1.15}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:18px;border:2px solid #fff;box-shadow:0 14px 30px rgba(16,29,66,.25);transition:transform .35s}
+.gallery img:hover{transform:scale(1.04) rotate(1deg)}
+.gallery img.wide{grid-column:span 2;height:260px}
+.loc{font-size:30px;color:var(--blue);font-weight:700}
+.footer{color:#5a4a7a;padding-bottom:110px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.35);animation:floaty 3s ease-in-out infinite}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@media(max-width:480px){h2.title{font-size:44px}.cover-card h1{font-size:54px}.arch img{height:400px}}
+</style>
+</head>
+<body class="locked">
+<div id="confetti"></div>
+<div class="langbar"><button id="btnEn" class="on" onclick="setLang('en')">EN</button><button id="btnNp" onclick="setLang('np')">नेपाली</button></div>
+
+<div id="cover">
+  <div class="stars" id="stars"></div>
+  <div class="balloon" style="left:6%;top:12%">🎈</div>
+  <div class="balloon" style="right:7%;top:18%;animation-delay:.7s">🎈</div>
+  <div class="balloon" style="left:10%;bottom:14%;animation-delay:1.3s">🎉</div>
+  <div class="balloon" style="right:9%;bottom:10%;animation-delay:.4s">🎊</div>
+  <div class="cover-card">
+    <div class="cake">🎂</div>
+    <div class="kicker" data-en="YOU ARE INVITED" data-np="तपाईंलाई निमन्त्रणा छ">YOU ARE INVITED</div>
+    <h1 class="script" data-en="Happy Birthday<br>Ravi Ray" data-np="जन्मदिनको शुभकामना<br>Ravi Ray">Happy Birthday<br>Ravi Ray</h1>
+    <div class="date" data-en="24 December" data-np="२४ डिसेम्बर">24 December</div>
+    <div class="place" data-en="Satoshar, Sabaila" data-np="सतोसार, सबैला">Satoshar, Sabaila</div>
+    <div class="bow" id="bow" title="Open">
+      <div class="loop l"></div><div class="loop r"></div><div class="tail l"></div><div class="tail r"></div><div class="knot"></div>
+    </div>
+    <div class="pull" data-en="Tap the bow to open 🎀" data-np="खोल्न फितामा छुनुहोस् 🎀">Tap the bow to open 🎀</div>
+    <button class="skip" onclick="openCard()" data-en="Skip opening" data-np="सिधै खोल्नुहोस्">Skip opening</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker" data-en="🎂 BIRTHDAY CELEBRATION 🎂" data-np="🎂 जन्मदिन उत्सव 🎂">🎂 BIRTHDAY CELEBRATION 🎂</div>
+    <h1 class="script" data-en="Happy Birthday<br>Ravi Ray" data-np="जन्मदिनको शुभकामना<br>Ravi Ray">Happy Birthday<br>Ravi Ray</h1>
+    <div class="date" data-en="24 December" data-np="२४ डिसेम्बर">24 December</div>
+    <div class="place" data-en="📍 Satoshar, Sabaila" data-np="📍 सतोसार, सबैला">📍 Satoshar, Sabaila</div>
+    <div class="arch"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900" alt="Birthday celebration"></div>
+    <a class="btn" href="#invite" data-en="See Invitation ↓" data-np="निमन्त्रणा हेर्नुहोस् ↓">See Invitation ↓</a>
+  </div>
+</section>
+
+<section id="invite" style="background:linear-gradient(180deg,#fff3f7,#fffaf0)">
+  <div class="wrap reveal">
+    <h2 class="title script" data-en="Our Invitation" data-np="हाम्रो निमन्त्रणा">Our Invitation</h2>
+    <div class="divider">🎈 ✦ 🎈</div>
+    <div class="card">
+      <p data-en="Dear family and friends,<br>with great joy we invite you to celebrate the birthday of" data-np="प्रिय परिवार र साथीहरू,<br>धेरै खुसीका साथ हामी तपाईंलाई जन्मदिन मनाउन निमन्त्रणा गर्छौं">Dear family and friends,<br>with great joy we invite you to celebrate the birthday of</p>
+      <p class="script" style="font-size:52px;color:var(--pink);line-height:1.2;margin:10px 0">Ravi Ray</p>
+      <p data-en="Your presence will make this day special.<br>Come, eat cake and celebrate with us! 🎂" data-np="तपाईंको उपस्थितिले यो दिन विशेष बनाउनेछ।<br>आउनुहोस्, केक खाऔं र सँगै मनाऔं! 🎂">Your presence will make this day special.<br>Come, eat cake and celebrate with us! 🎂</p>
+    </div>
+    <div class="card">
+      <div class="small" style="letter-spacing:4px;font-size:12px;color:var(--gold);font-weight:600" data-en="SAVE THE DATE" data-np="मिति सम्झनुहोस्">SAVE THE DATE</div>
+      <div class="big-date" data-en="24 December" data-np="२४ डिसेम्बर">24 December</div>
+      <p data-en="Satoshar, Sabaila" data-np="सतोसार, सबैला">Satoshar, Sabaila</p>
+      <div class="count">
+        <div class="box"><div class="num" id="cdD">0</div><div class="lab" data-en="DAYS" data-np="दिन">DAYS</div></div>
+        <div class="box"><div class="num" id="cdH">0</div><div class="lab" data-en="HOURS" data-np="घण्टा">HOURS</div></div>
+        <div class="box"><div class="num" id="cdM">0</div><div class="lab" data-en="MINUTES" data-np="मिनेट">MINUTES</div></div>
+        <div class="box"><div class="num" id="cdS">0</div><div class="lab" data-en="SECONDS" data-np="सेकेन्ड">SECONDS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,#fffaf0,#eef4ff)">
+  <div class="wrap reveal">
+    <h2 class="title script" data-en="Party Gallery" data-np="पार्टीका फोटो">Party Gallery</h2>
+    <div class="divider">🎊 ✦ 🎊</div>
+    <div class="gallery">
+      <img class="wide" src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=900" alt="Birthday cake with sparkler">
+      <img src="https://images.pexels.com/photos/140831/pexels-photo-140831.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Birthday cake">
+      <img src="https://images.pexels.com/photos/1793035/pexels-photo-1793035.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Party balloons">
+      <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=900" alt="Colourful balloons">
+      <img src="https://images.pexels.com/photos/1058958/pexels-photo-1058958.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Birthday party">
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,#eef4ff,#fff3f7)">
+  <div class="wrap reveal">
+    <h2 class="title script" data-en="Party Location" data-np="पार्टी स्थान">Party Location</h2>
+    <div class="divider">📍 ✦ 📍</div>
+    <div class="card">
+      <div class="loc" data-en="📍 Satoshar, Sabaila" data-np="📍 सतोसार, सबैला">📍 Satoshar, Sabaila</div>
+      <p style="margin-top:8px" data-en="Dhanusha, Nepal" data-np="धनुषा, नेपाल">Dhanusha, Nepal</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Satoshar+Sabaila+Dhanusha+Nepal" data-en="Open in Google Maps" data-np="Google Maps मा खोल्नुहोस्">Open in Google Maps</a>
+    </div>
+    <div class="card">
+      <p data-en="Please confirm if you are coming, so we can keep cake ready for you! 🎂" data-np="कृपया आउने हो भने खबर गर्नुहोस्, तपाईंका लागि केक तयार राख्नेछौं! 🎂">Please confirm if you are coming, so we can keep cake ready for you! 🎂</p>
+      <a class="btn" id="rsvpBtn" target="_blank" rel="noopener" href="https://wa.me/9779822471822?text=Happy%20Birthday%20Ravi!%20I%20will%20come%20to%20the%20party%20on%2024%20December%20at%20Satoshar." data-en="Confirm on WhatsApp" data-np="WhatsApp मा खबर गर्नुहोस्">Confirm on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="footer" style="background:linear-gradient(180deg,#fff3f7,#fffaf0)">
+  <div class="wrap reveal">
+    <div style="font-size:54px">🎂🎈🎉</div>
+    <h2 class="title script" data-en="Thank You!" data-np="धन्यवाद!">Thank You!</h2>
+    <p style="font-size:22px;margin-top:10px" data-en="Waiting to celebrate with you on 24 December at Satoshar." data-np="२४ डिसेम्बरमा सतोसारमा सँगै मनाउन पर्खिरहेका छौं।">Waiting to celebrate with you on 24 December at Satoshar.</p>
+    <p class="script" style="font-size:40px;color:var(--pink);margin-top:16px">— Ravi Ray</p>
+  </div>
+</section>
+
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/9779822471822?text=Happy%20Birthday%20Ravi!" aria-label="WhatsApp">
+<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5 2.4 7L4.6 28l6.3-1.7c1.5.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.8c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.7 1 1-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.1C6.7 9.5 10.9 5.3 16 5.3s9.3 4.2 9.3 9.3-4.2 9.2-9.3 9.2zm5.1-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+// stars
+(function(){var s=document.getElementById('stars');for(var i=0;i<70;i++){var d=document.createElement('div');d.className='star';var z=2+Math.random()*3;d.style.width=z+'px';d.style.height=z+'px';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(Math.random()*2.4)+'s';s.appendChild(d);}})();
+// confetti
+(function(){var c=document.getElementById('confetti');var cols=['#ff5d8f','#f2c94c','#7fb2ff','#7ee0a3','#c39bff','#ff9f5a'];for(var i=0;i<46;i++){var d=document.createElement('div');d.className='conf';var w=6+Math.random()*7;d.style.width=w+'px';d.style.height=(w*1.7)+'px';d.style.left=Math.random()*100+'%';d.style.background=cols[i%cols.length];d.style.borderRadius=Math.random()>.5?'50%':'2px';d.style.animationDuration=(6+Math.random()*7)+'s';d.style.animationDelay=(-Math.random()*10)+'s';c.appendChild(d);}})();
+// opening
+var opened=false;
+function openCard(){if(opened)return;opened=true;var cov=document.getElementById('cover');cov.classList.add('opening');setTimeout(function(){cov.classList.add('open');document.body.classList.remove('locked');window.scrollTo(0,0);},750);}
+document.getElementById('bow').addEventListener('click',openCard);
+// countdown to next 24 December
+function target(){var now=new Date();var t=new Date(now.getFullYear(),11,24,10,0,0);if(t<=now)t=new Date(now.getFullYear()+1,11,24,10,0,0);return t;}
+var tgt=target();
+function tick(){var diff=Math.max(0,tgt-new Date());var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;document.getElementById('cdD').textContent=d;document.getElementById('cdH').textContent=h;document.getElementById('cdM').textContent=m;document.getElementById('cdS').textContent=s;}
+tick();setInterval(tick,1000);
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+// language
+function setLang(l){document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});document.getElementById('btnEn').classList.toggle('on',l==='en');document.getElementById('btnNp').classList.toggle('on',l==='np');try{localStorage.setItem('bdayLang',l);}catch(e){}}
+try{var saved=localStorage.getItem('bdayLang');if(saved==='np')setLang('np');}catch(e){}
+</script>
+</body>
+</html>
