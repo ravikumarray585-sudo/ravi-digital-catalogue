@@ -84,37 +84,47 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:c
 .btn.ghost{background:rgba(255,255,255,.8);border:2px solid var(--pink);color:var(--pink)}
 
 
+.langsel{display:inline-flex;background:#fff;border:2px solid var(--pink);border-radius:999px;overflow:hidden;margin-left:auto;margin-right:8px}
+.langsel button{border:none;background:transparent;padding:9px 13px;font-weight:800;font-size:13px;color:var(--pink);cursor:pointer;min-height:40px;font-family:inherit}
+.langsel button.on{background:var(--pink);color:#fff}
 /* ---------- camera exploded intro ---------- */
 .camintro{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
- padding:104px 18px 46px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#FDF2F8 52%,#fce7f3 100%)}
-.camintro .eyebrow{margin-bottom:8px}
-.camintro h2{font-size:clamp(34px,8.5vw,58px);line-height:1.05;color:var(--ink)}
-.camintro h2 .script{color:var(--pink);font-size:1.25em}
-.camscene{position:relative;width:min(560px,94vw);height:330px;margin:18px auto 4px}
+ padding:92px 14px 96px;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#ffffff 0%,#FDF2F8 55%,#fce7f3 100%)}
+.camintro .eyebrow{margin-bottom:4px}
+.camintro h2{font-size:clamp(27px,7.4vw,46px);line-height:1.08;color:var(--ink);white-space:nowrap}
+.camscene{position:relative;width:min(540px,96vw);height:258px;margin:8px auto 0}
 .camscene svg{width:100%;height:100%;overflow:visible}
-.lenspart{transform-origin:center;animation:explode 5.2s cubic-bezier(.3,.7,.3,1) .3s both}
+.lenspart{transform-origin:center;animation:explode 5s cubic-bezier(.3,.7,.3,1) .2s both}
 @keyframes explode{
- 0%{transform:translateX(0) scale(.7);opacity:0}
+ 0%{transform:translateX(0) scale(.75);opacity:0}
+ 16%{opacity:1}
+ 40%{transform:translateX(var(--dx)) scale(1);opacity:1}
+ 60%{transform:translateX(var(--dx)) scale(1);opacity:1}
+ 82%{transform:translateX(0) scale(1);opacity:1}
+ 92%,100%{transform:translateX(0) scale(1);opacity:0}}
+.cambody{animation:cambody 5s cubic-bezier(.3,.7,.3,1) .2s both}
+@keyframes cambody{
+ 0%{transform:translateX(70px) scale(.85);opacity:0}
  18%{opacity:1}
- 42%{transform:translateX(var(--dx)) scale(1);opacity:1}
- 62%{transform:translateX(var(--dx)) scale(1);opacity:1}
- 88%,100%{transform:translateX(0) scale(1);opacity:1}}
-.lightbeam{stroke-dasharray:6 8;animation:beam 5.2s linear .3s both;opacity:0}
-@keyframes beam{0%,30%{opacity:0}45%,60%{opacity:.9}80%,100%{opacity:0}}
-.aperture{transform-origin:280px 165px;animation:aper 5.2s ease-in-out .3s both}
-@keyframes aper{0%,38%{transform:scale(.25) rotate(0deg)}52%{transform:scale(1) rotate(40deg)}66%{transform:scale(.45) rotate(70deg)}88%,100%{transform:scale(.8) rotate(90deg)}}
-.camlabel{position:absolute;font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold);text-transform:uppercase;white-space:nowrap;
- opacity:0;animation:lab 5.2s ease .3s both}
-.camlabel::after{content:"";position:absolute;top:50%;width:34px;height:1px;background:var(--gold2)}
-.camlabel.l{right:calc(50% + 92px);text-align:right}.camlabel.l::after{left:calc(100% + 6px)}
-.camlabel.r{left:calc(50% + 92px);text-align:left}.camlabel.r::after{right:calc(100% + 6px)}
-@keyframes lab{0%,34%{opacity:0;transform:translateY(8px)}48%,64%{opacity:1;transform:none}82%,100%{opacity:0}}
-.camfinal{opacity:0;transform:translateY(16px);animation:final 5.2s ease .3s both}
-@keyframes final{0%,72%{opacity:0;transform:translateY(16px)}92%,100%{opacity:1;transform:none}}
-.camintro .sub2{font-family:'Cormorant Infant',serif;font-style:italic;font-size:clamp(18px,4.6vw,24px);color:#9d174d;margin-top:6px}
-.scrolldown{margin-top:20px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--pink);animation:pulse 2s infinite}
-@media (prefers-reduced-motion:reduce){.lenspart,.lightbeam,.aperture,.camlabel,.camfinal{animation-duration:.01s;animation-delay:0s}}
-@media (max-width:520px){.camscene{height:280px}.camlabel{font-size:9px}.camlabel.l{right:calc(50% + 64px)}.camlabel.r{left:calc(50% + 64px)}.camlabel::after{width:20px}}
+ 40%,60%{transform:translateX(96px) scale(1);opacity:1}
+ 84%,100%{transform:translateX(0) scale(1);opacity:1}}
+.finallens{opacity:0;transform-origin:280px 148px;animation:finallens 5s ease .2s both}
+@keyframes finallens{0%,78%{opacity:0;transform:scale(.6)}92%,100%{opacity:1;transform:scale(1)}}
+.lightbeam{stroke-dasharray:6 8;animation:beam 5s linear .2s both;opacity:0}
+@keyframes beam{0%,28%{opacity:0}44%,58%{opacity:.9}76%,100%{opacity:0}}
+.camlabel{position:absolute;font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;white-space:nowrap;
+ opacity:0;animation:lab 5s ease .2s both}
+.camlabel::after{content:"";position:absolute;top:50%;width:26px;height:1px;background:var(--gold2)}
+.camlabel.l{right:calc(50% + 118px);text-align:right}.camlabel.l::after{left:calc(100% + 5px)}
+.camlabel.r{left:calc(50% + 118px);text-align:left}.camlabel.r::after{right:calc(100% + 5px)}
+@keyframes lab{0%,32%{opacity:0;transform:translateY(8px)}46%,62%{opacity:1;transform:none}80%,100%{opacity:0}}
+.camfinal{opacity:0;transform:translateY(14px);animation:final 5s ease .2s both}
+@keyframes final{0%,70%{opacity:0;transform:translateY(14px)}90%,100%{opacity:1;transform:none}}
+.camintro .sub2{font-family:'Cormorant Infant',serif;font-style:italic;font-size:clamp(18px,4.6vw,24px);color:#9d174d;margin-top:2px}
+.camintro .herocta{margin-top:14px}
+.scrolldown{margin-top:14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--pink);animation:pulse 2s infinite}
+@media (prefers-reduced-motion:reduce){.lenspart,.cambody,.finallens,.lightbeam,.camlabel,.camfinal{animation-duration:.01s;animation-delay:0s}.lenspart{opacity:0}.cambody,.finallens,.camfinal{opacity:1;transform:none}}
+@media (max-width:520px){header{padding:8px 10px}.logo{gap:7px}.logo .mark{width:36px;height:36px;font-size:20px}.logo b{font-size:15px}.logo small{font-size:8px;letter-spacing:1.4px}.langsel button{padding:8px 9px;font-size:12px}.callbtn{padding:10px 12px;font-size:12.5px}.camscene{height:232px}.camlabel{font-size:8.5px}.camlabel.l{right:calc(50% + 86px)}.camlabel.r{left:calc(50% + 86px)}.camlabel::after{width:14px}}
 
 /* ---------- marquee ---------- */
 .marquee{background:linear-gradient(90deg,var(--pink),var(--gold2),var(--pink));color:#fff;overflow:hidden;padding:12px 0;transform:rotate(-1deg) scale(1.02)}
@@ -196,72 +206,68 @@ footer p{font-size:13px;line-height:1.8}
 
 <header>
   <a class="logo" href="#home"><span class="mark">A</span><span><b>Akshat Multimedia</b><small>House • Sabaila</small></span></a>
-  <a class="callbtn" href="tel:+9779812066955">Call Now</a>
+  <span class="langsel"><button id="langEn" type="button">EN</button><button id="langNe" type="button">नेपाली</button></span>
+  <a class="callbtn" href="tel:+9779812066955" data-ne="Phone Garnus">Call Now</a>
 </header>
 
 
 <!-- CAMERA EXPLODED INTRO -->
 <div class="camintro" id="camintro">
   <div class="eyebrow">Sunil Videography &amp; Mixing Lab • Sabaila</div>
-  <h2><span class="script">Akshat</span> Multimedia House</h2>
+  <h2>Akshat Multimedia House</h2>
   <div class="camscene" aria-hidden="true">
-    <svg viewBox="0 0 560 330">
+    <svg viewBox="0 0 560 300">
       <defs>
         <radialGradient id="glass" cx="35%" cy="30%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="45%" stop-color="#60a5fa"/><stop offset="80%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
         <radialGradient id="glass2" cx="35%" cy="30%"><stop offset="0%" stop-color="#fce7f3"/><stop offset="50%" stop-color="#f472b6"/><stop offset="100%" stop-color="#831843"/></radialGradient>
         <linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3f3f46"/><stop offset="55%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient>
         <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#A16207"/></linearGradient>
       </defs>
-      <line class="lightbeam" x1="30" y1="165" x2="530" y2="165" stroke="#D4A017" stroke-width="3"/>
-      <!-- camera body (appears as parts join) -->
-      <g class="lenspart" style="--dx:118px">
-        <rect x="196" y="82" width="168" height="166" rx="26" fill="url(#bodyg)"/>
-        <rect x="238" y="58" width="84" height="34" rx="12" fill="url(#bodyg)"/>
-        <circle cx="330" cy="104" r="9" fill="url(#goldg)"/>
-        <rect x="214" y="100" width="42" height="12" rx="6" fill="#52525b"/>
-        <text x="280" y="238" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#fde68a" letter-spacing="3">AKSHAT 4K</text>
+      <ellipse cx="280" cy="262" rx="150" ry="14" fill="#831843" opacity=".14"/>
+      <line class="lightbeam" x1="36" y1="148" x2="524" y2="148" stroke="#D4A017" stroke-width="3"/>
+      <!-- camera body -->
+      <g class="cambody">
+        <rect x="150" y="72" width="260" height="172" rx="28" fill="url(#bodyg)"/>
+        <rect x="150" y="72" width="260" height="172" rx="28" fill="none" stroke="#52525b" stroke-width="2"/>
+        <path d="M232 72 L248 44 h64 l16 28 Z" fill="url(#bodyg)" stroke="#52525b" stroke-width="2"/>
+        <rect x="168" y="92" width="46" height="13" rx="6.5" fill="#52525b"/>
+        <circle cx="384" cy="100" r="9" fill="url(#goldg)"/>
+        <rect x="372" y="150" width="26" height="66" rx="12" fill="#27272a"/>
+        <text x="280" y="232" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fde68a" letter-spacing="4">AKSHAT 4K</text>
       </g>
-      <!-- sensor -->
-      <g class="lenspart" style="--dx:52px">
-        <rect x="238" y="118" width="84" height="94" rx="10" fill="#134e4a" stroke="url(#goldg)" stroke-width="3"/>
-        <rect x="252" y="132" width="56" height="66" rx="6" fill="#2dd4bf" opacity=".75"/>
+      <!-- exploded lens glass (thin side view, fades out as camera joins) -->
+      <g class="lenspart" style="--dx:-52px"><ellipse cx="280" cy="148" rx="13" ry="52" fill="url(#glass2)" opacity=".9" stroke="#fff" stroke-width="2"/></g>
+      <g class="lenspart" style="--dx:-108px"><ellipse cx="280" cy="148" rx="11" ry="46" fill="url(#glass)" opacity=".9" stroke="#fff" stroke-width="2"/></g>
+      <g class="lenspart" style="--dx:-164px">
+        <ellipse cx="280" cy="148" rx="15" ry="60" fill="url(#glass)" stroke="url(#goldg)" stroke-width="4"/>
+        <ellipse cx="274" cy="118" rx="4" ry="18" fill="#fff" opacity=".65"/>
       </g>
-      <!-- aperture -->
-      <g class="aperture">
-        <circle cx="280" cy="165" r="58" fill="none" stroke="#27272a" stroke-width="14"/>
-        <g fill="#3f3f46">
-          <path d="M280 165 L280 112 A53 53 0 0 1 326 139 Z"/><path d="M280 165 L326 139 A53 53 0 0 1 326 191 Z"/>
-          <path d="M280 165 L326 191 A53 53 0 0 1 280 218 Z"/><path d="M280 165 L280 218 A53 53 0 0 1 234 191 Z"/>
-          <path d="M280 165 L234 191 A53 53 0 0 1 234 139 Z"/><path d="M280 165 L234 139 A53 53 0 0 1 280 112 Z"/>
-        </g>
-        <circle cx="280" cy="165" r="17" fill="url(#glass)"/>
+      <g class="lenspart" style="--dx:-216px">
+        <ellipse cx="280" cy="148" rx="12" ry="66" fill="none" stroke="#18181b" stroke-width="13"/>
+        <ellipse cx="280" cy="148" rx="12" ry="66" fill="none" stroke="url(#goldg)" stroke-width="3" stroke-dasharray="5 7"/>
       </g>
-      <!-- lens glass elements -->
-      <g class="lenspart" style="--dx:-58px"><ellipse cx="280" cy="165" rx="26" ry="66" fill="url(#glass2)" opacity=".92" stroke="#fff" stroke-width="2"/></g>
-      <g class="lenspart" style="--dx:-122px"><ellipse cx="280" cy="165" rx="22" ry="58" fill="url(#glass)" opacity=".92" stroke="#fff" stroke-width="2"/></g>
-      <g class="lenspart" style="--dx:-182px">
-        <ellipse cx="280" cy="165" rx="30" ry="76" fill="url(#glass)" stroke="url(#goldg)" stroke-width="5"/>
-        <ellipse cx="268" cy="128" rx="9" ry="24" fill="#fff" opacity=".65"/>
-      </g>
-      <!-- lens barrel ring -->
-      <g class="lenspart" style="--dx:-236px">
-        <ellipse cx="280" cy="165" rx="20" ry="84" fill="none" stroke="#18181b" stroke-width="16"/>
-        <ellipse cx="280" cy="165" rx="20" ry="84" fill="none" stroke="url(#goldg)" stroke-width="3" stroke-dasharray="5 7"/>
+      <!-- final round lens -->
+      <g class="finallens">
+        <circle cx="280" cy="148" r="64" fill="#09090b" stroke="url(#goldg)" stroke-width="4"/>
+        <circle cx="280" cy="148" r="52" fill="#27272a"/>
+        <circle cx="280" cy="148" r="40" fill="url(#glass)"/>
+        <circle cx="280" cy="148" r="19" fill="#0f172a"/>
+        <ellipse cx="263" cy="128" rx="11" ry="17" fill="#fff" opacity=".55" transform="rotate(-24 263 128)"/>
+        <circle cx="298" cy="166" r="5" fill="#f472b6" opacity=".8"/>
       </g>
     </svg>
-    <span class="camlabel l" style="top:12%">4K Drone Camera</span>
-    <span class="camlabel l" style="top:44%">Full HD Video</span>
-    <span class="camlabel r" style="top:12%">DSLR Photo</span>
-    <span class="camlabel r" style="top:44%">Karizma Album</span>
-    <span class="camlabel r" style="top:76%">Engagement Shoot</span>
+    <span class="camlabel l" style="top:16%">4K Drone Camera</span>
+    <span class="camlabel l" style="top:52%">Full HD Video</span>
+    <span class="camlabel r" style="top:16%">DSLR Photo</span>
+    <span class="camlabel r" style="top:52%">Karizma Album</span>
   </div>
   <div class="camfinal">
     <div class="sub2">We Make Your Wedding Memorable</div>
     <div class="herocta">
-      <a class="btn primary" href="#booking">Book Now</a>
-      <a class="btn ghost" href="#packages">Package Dekho</a>
+      <a class="btn primary" href="#booking" data-ne="Booking Garnus">Book Now</a>
+      <a class="btn ghost" href="#packages" data-ne="Package Hernus">See Packages</a>
     </div>
-    <div class="scrolldown">↓ Neeche package dekho ↓</div>
+    <div class="scrolldown" data-ne="↓ Tala package hernus ↓">↓ See packages below ↓</div>
   </div>
 </div>
 
@@ -277,17 +283,17 @@ footer p{font-size:13px;line-height:1.8}
     <div class="eyebrow">Sunil Videography &amp; Mixing Lab</div>
     <div class="script">Akshat Multimedia House</div>
     <h1>We Make Your Wedding Memorable</h1>
-    <p class="sub">Sabaila (Hanuman Chowk) — shaadi, engagement aur har khaas pal ki khoobsurat yaadein</p>
+    <p class="sub" data-ne="Sabaila (Hanuman Chowk) — bihe, engagement ra harek khaas pal ko ramro samjhana">Sabaila (Hanuman Chowk) — beautiful memories of wedding, engagement and every special moment</p>
 
     <div class="stage" id="stage"></div>
     <div class="svcname" id="svcname"></div>
     <div><span class="svcprice" id="svcprice"></span></div>
     <div class="dots" id="dots"></div>
-    <div class="swipehint">← Swipe karke package dekho →</div>
+    <div class="swipehint" data-ne="← Swipe garera package hernus →">← Swipe to see packages →</div>
 
     <div class="herocta">
-      <a class="btn primary" href="#booking">Abhi Booking Karo</a>
-      <a class="btn ghost" href="#packages">Saare Package</a>
+      <a class="btn primary" href="#booking" data-ne="Booking Garnus">Book Now</a>
+      <a class="btn ghost" href="#packages" data-ne="Sabai Package">All Packages</a>
     </div>
   </div>
 </div>
@@ -297,9 +303,9 @@ footer p{font-size:13px;line-height:1.8}
 <!-- PACKAGES -->
 <section id="packages">
   <div class="sec-head reveal">
-    <div class="script">Hamare Package</div>
-    <h2>Wedding Packages &amp; Price</h2>
-    <p>Har package ki shuruaati price — final price date aur kaam ke hisaab se phone par tay hogi</p>
+    <div class="script" data-ne="Hamra Package">Our Packages</div>
+    <h2 data-ne="Bihe Package ra Mulya">Wedding Packages &amp; Price</h2>
+    <p data-ne="Harek package ko suru mulya — antim mulya miti ra kaam anusaar phone ma tay huncha">Starting price of each package — final price fixed on phone by date and work</p>
   </div>
   <div class="grid" id="pkgGrid"></div>
 </section>
@@ -307,12 +313,12 @@ footer p{font-size:13px;line-height:1.8}
 <!-- PROMO -->
 <section class="promo">
   <div class="reveal">
-    <div class="script">Shaadi ka Season</div>
-    <h2>Apni Date Aaj Hi Book Karo</h2>
-    <p>Shaadi ke season me achhi date jaldi bhar jaati hai. Drone, DSLR, Full HD video aur Karizma Album — ek hi jagah, Sabaila Hanuman Chowk par. Phone ya WhatsApp par date confirm karo.</p>
-    <a class="btn primary" style="background:#fff;color:var(--pink)" href="#booking">Booking ke liye Message Karo</a>
+    <div class="script" data-ne="Bihe ko Season">Wedding Season</div>
+    <h2 data-ne="Aafno Miti Aajai Book Garnus">Book Your Date Today</h2>
+    <p data-ne="Bihe ko season ma ramro miti chhito bharincha. Drone, DSLR, Full HD video ra Karizma Album — eutai thau ma, Sabaila Hanuman Chowk ma. Phone wa WhatsApp bata miti pakka garnus.">Good dates fill fast in wedding season. Drone, DSLR, Full HD video and Karizma Album — all in one place, Sabaila Hanuman Chowk. Confirm your date by phone or WhatsApp.</p>
+    <a class="btn primary" style="background:#fff;color:var(--pink)" href="#booking" data-ne="Booking ko Lagi Message Garnus">Message for Booking</a>
     <div class="counters">
-      <div><b data-count="6">0</b><span>Package</span></div>
+      <div><b data-count="6">0</b><span data-ne="Package">Package</span></div>
       <div><b data-count="4">0</b><span>Phone Number</span></div>
       <div><b data-count="4">0</b><span>K Camera</span></div>
     </div>
@@ -322,9 +328,9 @@ footer p{font-size:13px;line-height:1.8}
 <!-- GALLERY -->
 <section id="gallery">
   <div class="sec-head reveal">
-    <div class="script">Jhalak</div>
-    <h2>Hamara Kaam, Hamari Pehchan</h2>
-    <p>Camera, drone aur album — har pal ko khaas banane ke liye</p>
+    <div class="script" data-ne="Jhalak">Jhalak</div>
+    <h2 data-ne="Hamro Kaam, Hamro Pahichan">Our Work, Our Identity</h2>
+    <p data-ne="Camera, drone ra album — harek pal lai khaas banauna ko lagi">Camera, drone and album — to make every moment special</p>
   </div>
   <div class="gal">
     <figure class="reveal"><img loading="lazy" alt="Wedding video camera" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=80&auto=format&fit=crop"><figcaption>Full HD Videography</figcaption></figure>
@@ -337,28 +343,28 @@ footer p{font-size:13px;line-height:1.8}
 <!-- BOOKING -->
 <section id="booking">
   <div class="sec-head reveal">
-    <div class="script">Booking</div>
-    <h2>Apni Date Book Karo</h2>
-    <p>Form bharo, seedha WhatsApp par message jayega</p>
+    <div class="script" data-ne="Booking">Booking</div>
+    <h2 data-ne="Aafno Miti Book Garnus">Book Your Date</h2>
+    <p data-ne="Form bharnus, sidhai WhatsApp ma message jancha">Fill the form, message goes straight to WhatsApp</p>
   </div>
   <div class="book-wrap reveal">
     <form id="bookForm">
-      <label for="fname">Aapka Naam</label>
-      <input id="fname" required placeholder="Naam likho" autocomplete="name">
-      <label for="fphone">Mobile Number</label>
+      <label for="fname" data-ne="Tapai ko Naam">Your Name</label>
+      <input id="fname" required placeholder="Write your name" data-ne-ph="Naam lekhnus" autocomplete="name">
+      <label for="fphone" data-ne="Mobile Number">Mobile Number</label>
       <input id="fphone" required inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel">
-      <label for="fdate">Shaadi / Program ki Date</label>
+      <label for="fdate" data-ne="Bihe / Karyakram ko Miti">Wedding / Program Date</label>
       <input id="fdate" type="date">
-      <label for="fpkg">Package Chuno</label>
+      <label for="fpkg" data-ne="Package Chhannus">Choose Package</label>
       <select id="fpkg"></select>
-      <label for="fmsg">Kuch aur batana hai?</label>
-      <textarea id="fmsg" rows="3" placeholder="Jagah, samay, koi khaas baat..."></textarea>
-      <button class="submit" type="submit">WhatsApp Par Booking Bhejo</button>
+      <label for="fmsg" data-ne="Arko kehi bhanna chha?">Anything else to tell?</label>
+      <textarea id="fmsg" rows="3" placeholder="Place, time, anything special..." data-ne-ph="Thau, samaya, kehi khaas kura..."></textarea>
+      <button class="submit" type="submit" data-ne="WhatsApp Ma Booking Pathaunus">Send Booking on WhatsApp</button>
     </form>
   </div>
 
   <div class="sec-head reveal" style="margin-top:52px">
-    <div class="script">Sampark</div>
+    <div class="script" data-ne="Samparka">Contact</div>
     <h2>Phone / WhatsApp</h2>
     <p>Akshat Multimedia House, Sabaila (Hanuman Chowk)</p>
   </div>
@@ -370,16 +376,16 @@ footer p{font-size:13px;line-height:1.8}
   <p>Sunil Videography &amp; Mixing Lab<br>Sabaila (Hanuman Chowk), Dhanusha<br>We Make Your Wedding Memorable</p>
 </footer>
 
-<a class="wa" href="https://wa.me/9779812066955?text=Namaste%2C%20mujhe%20wedding%20booking%20ki%20jaankari%20chahiye" aria-label="WhatsApp par message karo">
+<a class="wa" href="https://wa.me/9779812066955?text=Namaste%2C%20I%20want%20wedding%20booking%20information" aria-label="Message on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
 </a>
 
 <nav class="bottomnav" aria-label="Main">
-  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Package</a>
-  <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg>Gallery</a>
-  <a href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking</a>
-  <a href="tel:+9779812066955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span data-ne="Ghar">Home</span></a>
+  <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-ne="Package">Package</span></a>
+  <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg><span data-ne="Gallery">Gallery</span></a>
+  <a href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-ne="Booking">Booking</span></a>
+  <a href="tel:+9779812066955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-ne="Phone">Call</span></a>
 </nav>
 
 <script>
@@ -392,12 +398,12 @@ const ICONS={
  handy:'<svg viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="1.6"><rect x="3" y="8" width="14" height="9" rx="2"/><path d="M17 11l4-2v7l-4-2" stroke="#A16207"/><path d="M7 8V5h6v3"/></svg>'
 };
 const DEFAULT_PKGS=[
- {icon:'album',word:'ALBUM',name:'Karizma Album',price:25000,bg:'#FDF2F8',desc:'Premium Karizma album me shaadi ki har khoobsurat photo, saalo tak surakshit yaad.'},
- {icon:'video',word:'FULL HD',name:'Full HD Videography',price:30000,bg:'#FFF7ED',desc:'Poori shaadi ki Full HD video, saaf awaaz aur khoobsurat editing ke saath.'},
- {icon:'drone',word:'DRONE',name:'Drone Camera 4K',price:15000,bg:'#EFF6FF',desc:'Aasmaan se 4K Ultra HD nazara — baraat aur venue ka shaandaar aerial shot.'},
- {icon:'dslr',word:'DSLR',name:'DSLR Camera',price:20000,bg:'#F5F3FF',desc:'DSLR se saaf, chamakti hui photo — har rasam, har muskurahat perfect.'},
- {icon:'ring',word:'ENGAGE',name:'Engagement Shoot',price:15000,bg:'#FDF2F8',desc:'Sagai ke khaas palon ka romantic photo aur video shoot.'},
- {icon:'handy',word:'HD CAM',name:'HD / Handy Camera',price:18000,bg:'#ECFDF5',desc:'HD handy camera se poore program ki video recording, koi pal chhoote nahi.'}
+ {icon:'album',word:'ALBUM',name:'Karizma Album',price:25000,bg:'#FDF2F8',desc:'Premium Karizma album with every beautiful wedding photo, safe memories for years.',descNe:'Premium Karizma album ma bihe ko harek ramro photo, barsau samma surakshit samjhana.'},
+ {icon:'video',word:'FULL HD',name:'Full HD Videography',price:30000,bg:'#FFF7ED',desc:'Full wedding Full HD video with clear sound and beautiful editing.',descNe:'Purra bihe ko Full HD video, saaf awaj ra ramro editing sahit.'},
+ {icon:'drone',word:'DRONE',name:'Drone Camera 4K',price:15000,bg:'#EFF6FF',desc:'4K Ultra HD view from the sky — grand aerial shot of baraat and venue.',descNe:'Aakash bata 4K Ultra HD drishya — janti ra thau ko shandar aerial shot.'},
+ {icon:'dslr',word:'DSLR',name:'DSLR Camera',price:20000,bg:'#F5F3FF',desc:'Clear, shining DSLR photos — every ritual, every smile perfect.',descNe:'DSLR bata saaf, chamkilo photo — harek rasam, harek muskan perfect.'},
+ {icon:'ring',word:'ENGAGE',name:'Engagement Shoot',price:15000,bg:'#FDF2F8',desc:'Romantic photo and video shoot of your engagement moments.',descNe:'Engagement ko khaas pal ko romantic photo ra video shoot.'},
+ {icon:'handy',word:'HD CAM',name:'HD / Handy Camera',price:18000,bg:'#ECFDF5',desc:'Full program video recording with HD handy camera, no moment missed.',descNe:'HD handy camera bata purra karyakram ko video recording, kunai pal nachhutne.'}
 ];
 const ICONKEYS=['album','video','drone','dslr','ring','handy'];
 const BGS=['#FDF2F8','#FFF7ED','#EFF6FF','#F5F3FF','#ECFDF5','#FEF9C3'];
@@ -415,7 +421,7 @@ function loadPkgs(){
             name:String(p.name),
             price:Number(p.price)||0,
             bg:d.bg||BGS[i%BGS.length],
-            desc:p.desc||d.desc||'Is package ki jaankari aur booking ke liye phone ya WhatsApp karo.',
+            desc:p.desc||d.desc||'Call or WhatsApp for this package information and booking.',descNe:p.descNe||d.descNe||'Yo package ko jankari ra booking ko lagi phone wa WhatsApp garnus.',
             photo:p.photo||''
           };
         });
@@ -427,10 +433,14 @@ function loadPkgs(){
 const PKGS=loadPkgs();
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NUMBERS=['9812066955','9816821711','9844323224','9824896926'];
-const fmt=n=>'Rs '+n.toLocaleString('en-IN')+' se shuru';
+let LANG=localStorage.getItem('akshat_lang')||'en';
+const fmt=n=>'Rs '+n.toLocaleString('en-IN')+(LANG==='ne'?' dekhi suru':' onwards');
 
 /* hero slides */
 const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+let cur=0,timer;
+function renderDynamic(){
+ stage.innerHTML='';dots.innerHTML='';document.getElementById('pkgGrid').innerHTML='';document.getElementById('fpkg').innerHTML='';
 PKGS.forEach((p,i)=>{
   const s=document.createElement('div');s.className='slide'+(i===0?' active':'');
   s.innerHTML=`<div class="disc">${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}">`:ICONS[p.icon]}</div><span class="chip c1">4K Quality</span><span class="chip c2">${fmt(p.price)}</span><span class="chip c3">Sabaila</span>`;
@@ -438,7 +448,6 @@ PKGS.forEach((p,i)=>{
   const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label',p.name);
   d.innerHTML=p.photo?`<img src="${p.photo}" alt="">`:ICONS[p.icon];d.onclick=()=>go(i);dots.appendChild(d);
 });
-let cur=0,timer;
 function go(i){
   cur=(i+PKGS.length)%PKGS.length;
   document.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('active',j===cur));
@@ -458,7 +467,6 @@ hero.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouch
 let mx=null;
 hero.addEventListener('mousedown',e=>mx=e.clientX);
 hero.addEventListener('mouseup',e=>{if(mx===null)return;const dx=e.clientX-mx;if(Math.abs(dx)>42)go(cur+(dx<0?1:-1));mx=null});
-go(0);
 
 /* marquee */
 const words=PKGS.map(p=>p.name.toUpperCase()).concat(['SABAILA HANUMAN CHOWK']);
@@ -468,9 +476,9 @@ document.getElementById('mtrack').innerHTML=(words.concat(words)).map(w=>`<span>
 const grid=document.getElementById('pkgGrid'),sel=document.getElementById('fpkg');
 PKGS.forEach(p=>{
   const c=document.createElement('article');c.className='pkg reveal';
-  c.innerHTML=`${p.photo?`<img class="photo" src="${p.photo}" alt="${esc(p.name)}">`:`<div class="icon">${ICONS[p.icon]}</div>`}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-    <div class="price">Rs ${p.price.toLocaleString('en-IN')} <small>se shuru</small></div>
-    <a class="book" href="#booking" data-pkg="${esc(p.name)}">Ye Package Book Karo</a>`;
+  c.innerHTML=`${p.photo?`<img class="photo" src="${p.photo}" alt="${esc(p.name)}">`:`<div class="icon">${ICONS[p.icon]}</div>`}<h3>${esc(p.name)}</h3><p>${esc(LANG==='ne'&&p.descNe?p.descNe:p.desc)}</p>
+    <div class="price">Rs ${p.price.toLocaleString('en-IN')} <small>${LANG==='ne'?'dekhi suru':'onwards'}</small></div>
+    <a class="book" href="#booking" data-pkg="${esc(p.name)}">${LANG==='ne'?'Yo Package Book Garnus':'Book This Package'}</a>`;
   grid.appendChild(c);
   const o=document.createElement('option');o.textContent=`${p.name} — ${fmt(p.price)}`;o.value=p.name;sel.appendChild(o);
 });
@@ -486,6 +494,9 @@ document.querySelectorAll('.pkg').forEach(card=>{
   card.addEventListener('mouseleave',reset);card.addEventListener('touchend',reset);
 });
 
+go(cur);
+}
+renderDynamic();
 /* phones */
 document.getElementById('phones').innerHTML=NUMBERS.map(n=>
  `<a class="phone reveal" href="tel:+977${n}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>${n}</a>`).join('');
@@ -509,11 +520,30 @@ document.getElementById('bookForm').addEventListener('submit',e=>{
   const pkg=sel.value;
   const msg=document.getElementById('fmsg').value.trim();
   const p=PKGS.find(x=>x.name===pkg);
-  let text=`Namaste, Akshat Multimedia House. Mujhe booking karni hai.\nNaam: ${name}\nMobile: ${phone}\nPackage: ${pkg} (${p?fmt(p.price):''})`;
-  if(date)text+=`\nDate: ${date}`;
-  if(msg)text+=`\nDetail: ${msg}`;
+  let text=LANG==='ne'?`Namaste, Akshat Multimedia House. Malai booking garnu chha.\nNaam: ${name}\nMobile: ${phone}\nPackage: ${pkg} (${p?fmt(p.price):''})`:`Namaste, Akshat Multimedia House. I want to make a booking.\nName: ${name}\nMobile: ${phone}\nPackage: ${pkg} (${p?fmt(p.price):''})`;
+  if(date)text+=(LANG==='ne'?'\nMiti: ':'\nDate: ')+date;
+  if(msg)text+=(LANG==='ne'?'\nBibaran: ':'\nDetail: ')+msg;
   window.open('https://wa.me/9779812066955?text='+encodeURIComponent(text),'_blank');
 });
+
+/* EN / Nepali selector */
+function applyLang(){
+  document.querySelectorAll('[data-ne]').forEach(el=>{
+    if(!el.dataset.en)el.dataset.en=el.textContent;
+    el.textContent=LANG==='ne'?el.dataset.ne:el.dataset.en;
+  });
+  document.querySelectorAll('[data-ne-ph]').forEach(el=>{
+    if(!el.dataset.enPh)el.dataset.enPh=el.placeholder;
+    el.placeholder=LANG==='ne'?el.dataset.nePh:el.dataset.enPh;
+  });
+  document.getElementById('langEn').classList.toggle('on',LANG==='en');
+  document.getElementById('langNe').classList.toggle('on',LANG==='ne');
+  document.documentElement.lang=LANG==='ne'?'ne':'en';
+  localStorage.setItem('akshat_lang',LANG);
+}
+document.getElementById('langEn').onclick=()=>{LANG='en';applyLang();renderDynamic();};
+document.getElementById('langNe').onclick=()=>{LANG='ne';applyLang();renderDynamic();};
+applyLang();
 </script>
 </body>
 </html>
