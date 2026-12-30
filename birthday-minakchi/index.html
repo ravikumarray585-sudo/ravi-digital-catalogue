@@ -34,7 +34,72 @@ h1.name{font-family:'Playfair Display',serif;font-size:56px;line-height:1.05;bac
 .foot{margin-top:30px;color:#b07a94;font-size:13px}
 .confetti{position:fixed;top:-10px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,#2a1c05,#000 65%);color:#f5d67b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .step{display:none;flex-direction:column;align-items:center;gap:16px;max-width:420px;width:100%}
+#intro .step.on{display:flex;animation:fadeUp .7s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#intro h2{font-family:'Playfair Display',serif;font-size:40px;color:#ffd700;text-shadow:0 0 24px rgba(255,215,0,.55)}
+#intro .lock{font-size:64px;animation:bounce 1.3s infinite alternate}
+#intro input{width:200px;padding:14px;font-size:26px;text-align:center;letter-spacing:8px;border-radius:14px;border:2px solid #d4a017;background:#111;color:#ffd700;outline:none}
+#intro .gold{background:linear-gradient(135deg,#b8860b,#ffd700,#fff2b0);color:#3a2700;border:0;padding:14px 44px;border-radius:999px;font-size:18px;font-weight:800;letter-spacing:2px;cursor:pointer;box-shadow:0 0 26px rgba(255,215,0,.5)}
+#intro .hint{color:#c9a94e;font-size:14px}
+#intro .err{color:#ff9db1;min-height:22px;font-weight:600}
+#skip{position:absolute;top:16px;left:16px;background:transparent;border:1px solid #8a6d1f;color:#d4af37;padding:8px 18px;border-radius:999px;font-weight:700;cursor:pointer;z-index:5}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.heartwrap{position:relative;width:min(82vw,340px);aspect-ratio:1}
+.heartwrap svg{width:100%;height:100%;overflow:visible}
+.heartpath{fill:rgba(255,215,0,.06);stroke:#ffd700;stroke-width:2.5;stroke-dasharray:1200;stroke-dashoffset:1200;filter:drop-shadow(0 0 10px rgba(255,215,0,.8))}
+.on .heartpath{animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hearttext{position:absolute;inset:24% 12% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0}
+.on .hearttext{animation:fadeUp 1s ease 1.8s forwards}
+.hearttext .big{font-family:'Great Vibes',cursive;font-size:42px;color:#ffe98a;line-height:1.1}
+.hearttext .dt{color:#f5d67b;font-weight:700;letter-spacing:1px}
+.prep{font-size:24px;font-weight:700;color:#ffe98a}
+.dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#giftTap{font-size:120px;cursor:pointer;animation:bounce 1.1s infinite alternate;filter:drop-shadow(0 0 26px rgba(255,215,0,.65))}
+.cartoon{font-size:96px;display:none;animation:pop .8s ease}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.introfoot{position:absolute;bottom:18px;color:#8a6d1f;font-size:12px;letter-spacing:1px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 </style></head><body>
+
+<div id="intro">
+<canvas id="fw"></canvas>
+<button id="skip" onclick="skipIntro()">Skip ▸</button>
+<div class="step on" id="st1">
+<div class="lock">🔐</div>
+<h2 data-en="Private Surprise" data-np="निजी सरप्राइज">Private Surprise</h2>
+<p data-en="Enter the passkey to unlock your surprise" data-np="सरप्राइज खोल्न पासकी हाल्नुहोस्">Enter the passkey to unlock your surprise</p>
+<input id="pass" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">
+<div class="hint" data-en="Hint: The current year" data-np="संकेत: अहिलेको वर्ष">Hint: The current year</div>
+<div class="err" id="err"></div>
+<button class="gold" onclick="unlock()" data-en="UNLOCK 🔓" data-np="खोल्नुहोस् 🔓">UNLOCK 🔓</button>
+</div>
+<div class="step" id="st2">
+<div class="heartwrap">
+<svg viewBox="0 0 200 190"><path class="heartpath" d="M100 172 C30 122 12 82 12 52 C12 24 32 8 56 8 C78 8 94 22 100 38 C106 22 122 8 144 8 C168 8 188 24 188 52 C188 82 170 122 100 172 Z"/></svg>
+<div class="hearttext"><div class="big" data-en="Minakchi turns 3" data-np="मिनाक्षी ३ वर्षकी">Minakchi turns 3</div><div class="dt">Poush 15, 2083</div><div>💖</div></div>
+</div>
+<button class="gold" onclick="goStep(3)" data-en="NEXT ▸" data-np="अर्को ▸">NEXT ▸</button>
+</div>
+<div class="step" id="st3">
+<div style="font-size:84px">🎂</div>
+<div class="prep"><span data-en="Preparing your surprise" data-np="तपाईंको सरप्राइज तयार हुँदैछ">Preparing your surprise</span><span class="dots"></span></div>
+<button class="gold" id="startBtn" style="display:none" onclick="goStep(4)">▶ START</button>
+</div>
+<div class="step" id="st4">
+<h2 style="font-family:'Great Vibes',cursive;font-size:56px">Minakchi</h2>
+<div class="cartoon" id="cartoon">🧸🎈</div>
+<div id="giftTap" onclick="tapGift()">🎁</div>
+<p data-en="Tap the gift to open your surprise!" data-np="सरप्राइज खोल्न उपहारमा थिच्नुहोस्!">Tap the gift to open your surprise!</p>
+</div>
+<div class="introfoot">RVi Digital Invitation Nepal</div>
+</div>
 <div class="lang"><button id="ben" class="on" onclick="setLang('en')">EN</button><button id="bnp" onclick="setLang('np')">नेपाली</button></div>
 <div id="cover"><div class="gift">🎁</div><h1 data-en="Happy 3rd Birthday!" data-np="३ वर्षको जन्मदिनको शुभकामना!">Happy 3rd Birthday!</h1><p data-en="A special surprise for Minakchi 💖" data-np="मिनाक्षीका लागि विशेष सरप्राइज 💖">A special surprise for Minakchi 💖</p><button class="openbtn" onclick="openCard()" data-en="🎉 Open Card" data-np="🎉 कार्ड खोल्नुहोस्">🎉 Open Card</button></div>
 <div class="wrap">
@@ -61,6 +126,15 @@ function setLang(l){lang=l;document.querySelectorAll('[data-en]').forEach(e=>e.t
 const em=['🎈','🎀','🌸','⭐','💖'];
 for(let i=0;i<14;i++){let b=document.createElement('div');b.className='balloon';b.textContent=em[i%em.length];b.style.left=(Math.random()*94)+'vw';b.style.animationDuration=(9+Math.random()*9)+'s';b.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(b);}
 function confetti(){const c=['#ff5fa2','#ffb347','#ffd93d','#6bcbef','#b983ff'];for(let i=0;i<90;i++){let s=document.createElement('div');s.className='confetti';s.style.left=Math.random()*100+'vw';s.style.width=s.style.height=(6+Math.random()*7)+'px';s.style.background=c[i%c.length];s.style.borderRadius=Math.random()>.5?'50%':'2px';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5200);}}
+
+function goStep(n){document.querySelectorAll('#intro .step').forEach(e=>e.classList.remove('on'));document.getElementById('st'+n).classList.add('on');if(n==3){document.getElementById('startBtn').style.display='none';setTimeout(()=>document.getElementById('startBtn').style.display='block',1800);}}
+function unlock(){var v=document.getElementById('pass').value.trim();if(v==='2026'){fireworks();goStep(2);}else{var e=document.getElementById('err');e.textContent=lang=='np'?'अहँ, मिलेन! संकेत हेर्नुहोस् 💖':'Oops, not quite! Check the hint 💖';var i=document.getElementById('pass');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');}}
+document.getElementById('pass').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+function fireworks(){var c=document.getElementById('fw'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var ps=[];function burst(){var cx=Math.random()*c.width,cy=Math.random()*c.height*.55+40;for(var i=0;i<70;i++){var a=Math.random()*6.283,sp=1.5+Math.random()*4.5;ps.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1});}}for(var b=0;b<7;b++)setTimeout(burst,b*420);var t0=Date.now();(function anim(){x.clearRect(0,0,c.width,c.height);ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle='#ffd700';x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill();});x.globalAlpha=1;if(Date.now()-t0<5200)requestAnimationFrame(anim);else x.clearRect(0,0,c.width,c.height);})();}
+var giftDone=false;
+function tapGift(){if(giftDone)return;giftDone=true;document.getElementById('giftTap').style.display='none';document.getElementById('cartoon').style.display='block';confetti();fireworks();setTimeout(finishIntro,2200);}
+function finishIntro(){document.getElementById('intro').classList.add('gone');setTimeout(()=>{document.getElementById('intro').remove();openCard();},700);}
+function skipIntro(){finishIntro();}
 function openCard(){document.getElementById('cover').classList.add('open');confetti();startMusic();}
 let ctx,timer,playing=false;
 const notes=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
