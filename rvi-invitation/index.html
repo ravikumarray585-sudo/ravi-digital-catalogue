@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RVi Digital Invitation — Shaadi, Birthday aur har jashn ka digital card</title>
+<meta name="description" content="RVi Digital Invitation, Nepal. Wedding website Rs 1,499, birthday card Rs 499 se. Photo, music, map, countdown ke saath. All Nepal order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--maroon:#5c1020;--maroon2:#7b1a2e;--gold:#c9a24b;--gold2:#e8c97a;--cream:#fff8ec;--ink:#2b1a12;--muted:#7a6656;--card:#ffffff;--green:#1faa55}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(92,16,32,.96);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+.logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;letter-spacing:.3px}
+.logo span{color:var(--gold2)}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid var(--gold);background:transparent;color:#fff;padding:6px 14px;border-radius:999px;font-family:inherit;font-weight:600;cursor:pointer;font-size:.85rem}
+.lang button.active{background:var(--gold);color:var(--maroon)}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 50% -10%,#9b2a44,var(--maroon) 60%,#420a17);color:#fff;text-align:center;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦ ✦ ✦";position:absolute;color:rgba(232,201,122,.35);letter-spacing:18px;font-size:1.1rem}
+.hero:before{top:22px;left:50%;transform:translateX(-50%)}
+.hero:after{bottom:18px;left:50%;transform:translateX(-50%)}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:5px 16px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin:18px 0 10px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{max-width:620px;margin:0 auto;color:#f3e2cf;font-size:1.02rem}
+.hero .price-line{margin:22px auto 6px;font-size:1.05rem}
+.hero .price-line b{color:var(--gold2);font-size:1.5rem}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(31,170,85,.35)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon)}
+.btn-outline{border:1.5px solid var(--gold);color:var(--gold2)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:28px;color:#ecd9bd;font-size:.88rem}
+/* sections */
+section{padding:52px 0}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.3rem);text-align:center;color:var(--maroon)}
+.sub{text-align:center;color:var(--muted);max-width:600px;margin:8px auto 34px}
+.orn{text-align:center;color:var(--gold);letter-spacing:10px;margin-top:6px}
+/* demo */
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.demo{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(92,16,32,.10);border:1px solid #f0e2c8}
+.demo .art{height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px}
+.art-wed1{background:linear-gradient(150deg,#8e1f38,#5c1020)}
+.art-wed2{background:linear-gradient(150deg,#b3541e,#7b1a2e)}
+.art-bday{background:linear-gradient(150deg,#1d4e89,#7b1a2e)}
+.demo .art .big{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.demo .art .small{color:#ffe9bd;font-size:.85rem;margin-top:4px}
+.demo .body{padding:18px}
+.demo h3{font-size:1.05rem;color:var(--maroon)}
+.demo p{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+.demo .btn{padding:10px 20px;font-size:.9rem}
+/* pricing */
+.pricing{background:linear-gradient(180deg,#fdf1da,var(--cream))}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.plan{background:var(--card);border-radius:20px;padding:26px 22px;border:1px solid #f0e2c8;box-shadow:0 8px 24px rgba(92,16,32,.07);display:flex;flex-direction:column}
+.plan.hero-plan{border:2px solid var(--gold);position:relative;transform:translateY(-4px)}
+.pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--maroon);font-size:.72rem;font-weight:700;padding:4px 14px;border-radius:999px;letter-spacing:.6px;white-space:nowrap}
+.plan .icon{font-size:1.7rem}
+.plan h3{color:var(--maroon);margin:8px 0 2px;font-size:1.08rem}
+.plan .amt{font-size:1.9rem;font-weight:700;color:var(--maroon2)}
+.plan .amt small{font-size:.8rem;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;margin:14px 0 20px;flex:1}
+.plan li{padding:5px 0 5px 24px;position:relative;font-size:.92rem;color:#4a382b}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.plan .btn{text-align:center;padding:12px 16px;font-size:.95rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.step{background:var(--card);border-radius:20px;padding:26px 20px;text-align:center;border:1px solid #f0e2c8}
+.step .num{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon);font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.step h3{color:var(--maroon);font-size:1rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.9rem}
+/* why */
+.why{background:var(--maroon);color:#fff}
+.why h2{color:#fff}
+.why .sub{color:#ecd9bd}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.feat{background:rgba(255,255,255,.06);border:1px solid rgba(232,201,122,.35);border-radius:18px;padding:22px}
+.feat .icon{font-size:1.6rem}
+.feat h3{color:var(--gold2);margin:8px 0 5px;font-size:1rem}
+.feat p{color:#f3e2cf;font-size:.9rem}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid #f0e2c8;border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:600;color:var(--maroon);cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:.93rem}
+/* cta + footer */
+.cta{text-align:center;background:radial-gradient(700px 380px at 50% 0%,#9b2a44,var(--maroon));color:#fff}
+.cta h2{color:#fff}
+.cta p{color:#f3e2cf;margin:10px auto 24px;max-width:560px}
+footer{background:#420a17;color:#d9c3a5;text-align:center;padding:30px 18px 96px;font-size:.9rem}
+footer .logo{color:#fff;margin-bottom:6px}
+.float-wa{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;background:var(--green);color:#fff;font-weight:700;padding:14px 30px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28);white-space:nowrap}
+@media(min-width:760px){.float-wa{left:auto;right:22px;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">RVi <span>Digital Invitation</span></div>
+    <div class="lang">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-ne" onclick="setLang('ne')">नेपाली</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge" data-en="All Nepal • Online Order" data-ne="पूरा नेपाल • अनलाइन अर्डर">All Nepal • Online Order</span>
+    <h1 data-en="Shaadi, Birthday aur har jashn ka <em>digital card</em>" data-ne="विवाह, जन्मदिन र हरेक उत्सवको <em>डिजिटल कार्ड</em>">Shaadi, Birthday aur har jashn ka <em>digital card</em></h1>
+    <p data-en="Photo, music, map aur countdown ke saath sundar animated invitation. Ek link WhatsApp par bhejo, sabko mil jayega. Printed card se bahut sasta." data-ne="फोटो, म्युजिक, म्याप र काउन्टडाउनसहित सुन्दर एनिमेटेड निमन्त्रणा। एउटा लिङ्क WhatsApp मा पठाउनुहोस्, सबैलाई पुग्छ। छापिएको कार्डभन्दा धेरै सस्तो।">Photo, music, map aur countdown ke saath sundar animated invitation. Ek link WhatsApp par bhejo, sabko mil jayega. Printed card se bahut sasta.</p>
+    <div class="price-line"><span data-en="Wedding website sirf" data-ne="विवाह वेबसाइट मात्र">Wedding website sirf</span> <b>Rs 1,499</b></div>
+    <div class="hero-btns">
+      <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      <a class="btn btn-outline" href="#demo" data-en="Demo dekho" data-ne="डेमो हेर्नुहोस्">Demo dekho</a>
+    </div>
+    <div class="trust">
+      <span data-en="✓ 24 ghante me taiyaar" data-ne="✓ २४ घण्टामा तयार">✓ 24 ghante me taiyaar</span>
+      <span data-en="✓ Aadha advance, aadha baad me" data-ne="✓ आधा अग्रिम, आधा पछि">✓ Aadha advance, aadha baad me</span>
+      <span data-en="✓ EN / Nepali / Maithili" data-ne="✓ English / नेपाली / मैथिली">✓ EN / Nepali / Maithili</span>
+    </div>
+  </div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 data-en="Demo card dekho" data-ne="डेमो कार्ड हेर्नुहोस्">Demo card dekho</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="sub" data-en="Ye asal demo hain. Aapka card aapke naam, photo aur date ke saath aisa hi banega." data-ne="यी वास्तविक डेमो हुन्। तपाईंको कार्ड तपाईंको नाम, फोटो र मितिसहित यस्तै बन्छ।">Ye asal demo hain. Aapka card aapke naam, photo aur date ke saath aisa hi banega.</p>
+    <div class="demos">
+      <div class="demo">
+        <div class="art art-wed1"><div class="big">💍 Shubh Vivah</div><div class="small">Indian Shaadi Style</div></div>
+        <div class="body">
+          <h3 data-en="Wedding Website Demo 1" data-ne="विवाह वेबसाइट डेमो १">Wedding Website Demo 1</h3>
+          <p data-en="Laal-sunehra shaadi style, haldi-mehndi-reception, gallery, countdown." data-ne="रातो-सुनौलो विवाह स्टाइल, हल्दी-मेहन्दी-रिसेप्सन, ग्यालरी, काउन्टडाउन।">Laal-sunehra shaadi style, haldi-mehndi-reception, gallery, countdown.</p>
+          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://ravikumarray585-sudo.github.io/ravi-digital-catalogue/wedding-card-2/" data-en="Demo kholo →" data-ne="डेमो खोल्नुहोस् →">Demo kholo →</a>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="art art-wed2"><div class="big">🛕 Temple Style</div><div class="small">Bells • Petals • Music</div></div>
+        <div class="body">
+          <h3 data-en="Wedding Website Demo 2" data-ne="विवाह वेबसाइट डेमो २">Wedding Website Demo 2</h3>
+          <p data-en="Mandir, ghanti aur phoolon wala shant sundar style, photo ke saath." data-ne="मन्दिर, घण्टी र फूलसहितको शान्त सुन्दर स्टाइल, फोटोसहित।">Mandir, ghanti aur phoolon wala shant sundar style, photo ke saath.</p>
+          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://ravikumarray585-sudo.github.io/ravi-digital-catalogue/wedding-invitation/" data-en="Demo kholo →" data-ne="डेमो खोल्नुहोस् →">Demo kholo →</a>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="art art-bday"><div class="big">🎂 Happy Birthday</div><div class="small">Balloons • Cake • Confetti</div></div>
+        <div class="body">
+          <h3 data-en="Birthday Website Demo" data-ne="जन्मदिन वेबसाइट डेमो">Birthday Website Demo</h3>
+          <p data-en="Gubbare, cake aur 3D opening ke saath birthday card, photo gallery sahit." data-ne="बेलुन, केक र 3D ओपनिङसहित जन्मदिन कार्ड, फोटो ग्यालरीसहित।">Gubbare, cake aur 3D opening ke saath birthday card, photo gallery sahit.</p>
+          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://ravikumarray585-sudo.github.io/ravi-digital-catalogue/birthday-ravi/" data-en="Demo kholo →" data-ne="डेमो खोल्नुहोस् →">Demo kholo →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="price">
+  <div class="wrap">
+    <h2 data-en="Daam saaf, koi chhupa kharcha nahi" data-ne="मूल्य स्पष्ट, लुकेको खर्च छैन">Daam saaf, koi chhupa kharcha nahi</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="sub" data-en="300 printed card ka kharcha Rs 6,000 se upar. Digital card ek baar banao, WhatsApp par sabko bhejo." data-ne="३०० छापिएको कार्डको खर्च रु ६,००० भन्दा माथि। डिजिटल कार्ड एकपटक बनाउनुहोस्, WhatsApp मा सबैलाई पठाउनुहोस्।">300 printed card ka kharcha Rs 6,000 se upar. Digital card ek baar banao, WhatsApp par sabko bhejo.</p>
+    <div class="plans">
+      <div class="plan hero-plan">
+        <span class="pop" data-en="SABSE POPULAR" data-ne="सबैभन्दा लोकप्रिय">SABSE POPULAR</span>
+        <div class="icon">💍</div>
+        <h3 data-en="Wedding Website" data-ne="विवाह वेबसाइट">Wedding Website</h3>
+        <div class="amt">Rs 1,499</div>
+        <ul>
+          <li data-en="Shaadi + Haldi + Mehndi + Reception" data-ne="विवाह + हल्दी + मेहन्दी + रिसेप्सन">Shaadi + Haldi + Mehndi + Reception</li>
+          <li data-en="Photo gallery + music" data-ne="फोटो ग्यालरी + म्युजिक">Photo gallery + music</li>
+          <li data-en="Venue ka Google Map" data-ne="स्थानको Google Map">Venue ka Google Map</li>
+          <li data-en="Countdown timer" data-ne="काउन्टडाउन टाइमर">Countdown timer</li>
+          <li data-en="EN / Nepali / Maithili" data-ne="English / नेपाली / मैथिली">EN / Nepali / Maithili</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">✨</div>
+        <h3 data-en="Premium Animated Card" data-ne="प्रिमियम एनिमेटेड कार्ड">Premium Animated Card</h3>
+        <div class="amt">Rs 999</div>
+        <ul>
+          <li data-en="Animated opening design" data-ne="एनिमेटेड ओपनिङ डिजाइन">Animated opening design</li>
+          <li data-en="Photo + music" data-ne="फोटो + म्युजिक">Photo + music</li>
+          <li data-en="Date, time, jagah, map" data-ne="मिति, समय, स्थान, म्याप">Date, time, jagah, map</li>
+          <li data-en="WhatsApp link ready" data-ne="WhatsApp लिङ्क तयार">WhatsApp link ready</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">💌</div>
+        <h3 data-en="Basic Card" data-ne="बेसिक कार्ड">Basic Card</h3>
+        <div class="amt">Rs 499</div>
+        <ul>
+          <li data-en="Sundar digital card design" data-ne="सुन्दर डिजिटल कार्ड डिजाइन">Sundar digital card design</li>
+          <li data-en="Naam, date, jagah" data-ne="नाम, मिति, स्थान">Naam, date, jagah</li>
+          <li data-en="1 photo" data-ne="१ फोटो">1 photo</li>
+          <li data-en="WhatsApp par bhejne layak" data-ne="WhatsApp मा पठाउन मिल्ने">WhatsApp par bhejne layak</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">🎂</div>
+        <h3 data-en="Birthday Website" data-ne="जन्मदिन वेबसाइट">Birthday Website</h3>
+        <div class="amt">Rs 999</div>
+        <ul>
+          <li data-en="3D opening + balloons + cake" data-ne="3D ओपनिङ + बेलुन + केक">3D opening + balloons + cake</li>
+          <li data-en="Photo gallery + music" data-ne="फोटो ग्यालरी + म्युजिक">Photo gallery + music</li>
+          <li data-en="Countdown + map" data-ne="काउन्टडाउन + म्याप">Countdown + map</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">🎈</div>
+        <h3 data-en="Birthday Card" data-ne="जन्मदिन कार्ड">Birthday Card</h3>
+        <div class="amt">Rs 499</div>
+        <ul>
+          <li data-en="Rang-biranga birthday design" data-ne="रङ्गीचङ्गी जन्मदिन डिजाइन">Rang-biranga birthday design</li>
+          <li data-en="Photo + naam + date" data-ne="फोटो + नाम + मिति">Photo + naam + date</li>
+          <li data-en="WhatsApp link ready" data-ne="WhatsApp लिङ्क तयार">WhatsApp link ready</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">❤️</div>
+        <h3 data-en="Anniversary Card" data-ne="वार्षिकोत्सव कार्ड">Anniversary Card</h3>
+        <div class="amt">Rs 799</div>
+        <ul>
+          <li data-en="Couple photo + kahani" data-ne="जोडीको फोटो + कथा">Couple photo + kahani</li>
+          <li data-en="Music + animation" data-ne="म्युजिक + एनिमेसन">Music + animation</li>
+          <li data-en="Date, jagah, map" data-ne="मिति, स्थान, म्याप">Date, jagah, map</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+      <div class="plan">
+        <div class="icon">🪔</div>
+        <h3 data-en="Festival Greeting" data-ne="चाडपर्व शुभकामना">Festival Greeting</h3>
+        <div class="amt">Rs 249</div>
+        <ul>
+          <li data-en="Dashain, Tihar, Chhath, Holi, New Year" data-ne="दशैं, तिहार, छठ, होली, नयाँ वर्ष">Dashain, Tihar, Chhath, Holi, New Year</li>
+          <li data-en="Naam + photo ke saath" data-ne="नाम + फोटोसहित">Naam + photo ke saath</li>
+          <li data-en="Puja / griha pravesh bhi" data-ne="पूजा / गृह प्रवेश पनि">Puja / griha pravesh bhi</li>
+        </ul>
+        <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2 data-en="Order kaise karein?" data-ne="अर्डर कसरी गर्ने?">Order kaise karein?</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="sub" data-en="Ghar baithe order, pure Nepal se. Sirf 4 aasan step." data-ne="घरमै बसेर अर्डर, पूरा नेपालबाट। जम्मा ४ सजिलो चरण।">Ghar baithe order, pure Nepal se. Sirf 4 aasan step.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <h3 data-en="Design chuno" data-ne="डिजाइन छान्नुहोस्">Design chuno</h3>
+        <p data-en="Upar demo dekho aur apna pasandeeda card chuno." data-ne="माथि डेमो हेर्नुहोस् र मनपर्ने कार्ड छान्नुहोस्।">Upar demo dekho aur apna pasandeeda card chuno.</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-en="WhatsApp par bhejo" data-ne="WhatsApp मा पठाउनुहोस्">WhatsApp par bhejo</h3>
+        <p data-en="Naam, date, jagah aur 5-10 photo WhatsApp par bhejo." data-ne="नाम, मिति, स्थान र ५-१० फोटो WhatsApp मा पठाउनुहोस्।">Naam, date, jagah aur 5-10 photo WhatsApp par bhejo.</p></div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-en="Aadha advance" data-ne="आधा अग्रिम">Aadha advance</h3>
+        <p data-en="eSewa / Khalti / bank se aadha advance do, kaam shuru." data-ne="eSewa / Khalti / बैंकबाट आधा अग्रिम दिनुहोस्, काम सुरु।">eSewa / Khalti / bank se aadha advance do, kaam shuru.</p></div>
+      <div class="step"><div class="num">4</div>
+        <h3 data-en="24 ghante me card" data-ne="२४ घण्टामा कार्ड">24 ghante me card</h3>
+        <p data-en="Card ka link mil jayega. Check karke baki paisa do, phir sabko bhejo." data-ne="कार्डको लिङ्क पाउनुहुन्छ। हेरेर बाँकी पैसा दिनुहोस्, अनि सबैलाई पठाउनुहोस्।">Card ka link mil jayega. Check karke baki paisa do, phir sabko bhejo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2 data-en="RVi hi kyun?" data-ne="RVi नै किन?">RVi hi kyun?</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="sub" data-en="Hum bana kar dete hain, aapko kuch seekhna nahi padta." data-ne="हामी बनाएर दिन्छौं, तपाईंले केही सिक्नु पर्दैन।">Hum bana kar dete hain, aapko kuch seekhna nahi padta.</p>
+    <div class="feats">
+      <div class="feat"><div class="icon">🪙</div><h3 data-en="Printed se sasta" data-ne="छापिएकोभन्दा सस्तो">Printed se sasta</h3><p data-en="Ek link sabko, baar-baar print ka kharcha khatm." data-ne="एउटा लिङ्क सबैलाई, बारम्बार छाप्ने खर्च सकियो।">Ek link sabko, baar-baar print ka kharcha khatm.</p></div>
+      <div class="feat"><div class="icon">📸</div><h3 data-en="Aapki asli photo" data-ne="तपाईंको वास्तविक फोटो">Aapki asli photo</h3><p data-en="Photo, music, map, countdown sab hum laga kar denge." data-ne="फोटो, म्युजिक, म्याप, काउन्टडाउन सबै हामी लगाएर दिन्छौं।">Photo, music, map, countdown sab hum laga kar denge.</p></div>
+      <div class="feat"><div class="icon">🗣️</div><h3 data-en="Apni bhasha me" data-ne="आफ्नै भाषामा">Apni bhasha me</h3><p data-en="English, Nepali aur Maithili, teeno me card banta hai." data-ne="English, नेपाली र मैथिली, तीनैमा कार्ड बन्छ।">English, Nepali aur Maithili, teeno me card banta hai.</p></div>
+      <div class="feat"><div class="icon">⚡</div><h3 data-en="24 ghante delivery" data-ne="२४ घण्टा डेलिभरी">24 ghante delivery</h3><p data-en="Jaldi hai? Ek din me card taiyaar karke link bhej dete hain." data-ne="हतार छ? एक दिनमा कार्ड तयार गरेर लिङ्क पठाउँछौं।">Jaldi hai? Ek din me card taiyaar karke link bhej dete hain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="Aksar puche jaane wale sawal" data-ne="धेरै सोधिने प्रश्नहरू">Aksar puche jaane wale sawal</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="faq" style="margin-top:30px">
+      <details><summary data-en="Card kaise milega?" data-ne="कार्ड कसरी पाइन्छ?">Card kaise milega?</summary>
+        <p data-en="Aapko ek link milega. Wahi link WhatsApp, Facebook par jisko bhejna hai bhej do. Khulte hi card animation ke saath dikhega." data-ne="तपाईंलाई एउटा लिङ्क पाइन्छ। त्यही लिङ्क WhatsApp, Facebook मा पठाउनुहोस्। खुल्नेबित्तिकै कार्ड एनिमेसनसहित देखिन्छ।">Aapko ek link milega. Wahi link WhatsApp, Facebook par jisko bhejna hai bhej do. Khulte hi card animation ke saath dikhega.</p></details>
+      <details><summary data-en="Paisa kaise dena hai?" data-ne="पैसा कसरी दिने?">Paisa kaise dena hai?</summary>
+        <p data-en="Aadha advance eSewa, Khalti ya bank se. Card banne ke baad check karo, phir baki aadha do." data-ne="आधा अग्रिम eSewa, Khalti वा बैंकबाट। कार्ड बनेपछि हेर्नुहोस्, अनि बाँकी आधा दिनुहोस्।">Aadha advance eSewa, Khalti ya bank se. Card banne ke baad check karo, phir baki aadha do.</p></details>
+      <details><summary data-en="Galti ho jaye to badal sakte hain?" data-ne="गल्ती भएमा बदल्न मिल्छ?">Galti ho jaye to badal sakte hain?</summary>
+        <p data-en="Ha, naam, date ya photo me galti ho to free me sudhaar kar dete hain." data-ne="हो, नाम, मिति वा फोटोमा गल्ती भएमा निःशुल्क सुधार गर्छौं।">Ha, naam, date ya photo me galti ho to free me sudhaar kar dete hain.</p></details>
+      <details><summary data-en="Main Kathmandu / Pokhara me hoon, order chalega?" data-ne="म काठमाडौं / पोखरामा छु, अर्डर चल्छ?">Main Kathmandu / Pokhara me hoon, order chalega?</summary>
+        <p data-en="Bilkul. Kaam pura online hai, Nepal ke kisi bhi sheher se order kar sakte ho." data-ne="अवश्य। काम पूरा अनलाइन छ, नेपालको जुनसुकै सहरबाट अर्डर गर्न सक्नुहुन्छ।">Bilkul. Kaam pura online hai, Nepal ke kisi bhi sheher se order kar sakte ho.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 data-en="Aaj hi apna card banwao" data-ne="आजै आफ्नो कार्ड बनाउनुहोस्">Aaj hi apna card banwao</h2>
+    <p data-en="Shaadi, birthday, anniversary ya festival, jo bhi jashn ho, RVi Digital Invitation aapka card sundar bana kar dega." data-ne="विवाह, जन्मदिन, वार्षिकोत्सव वा चाडपर्व, जुनसुकै उत्सव होस्, RVi Digital Invitation ले तपाईंको कार्ड सुन्दर बनाएर दिन्छ।">Shaadi, birthday, anniversary ya festival, jo bhi jashn ho, RVi Digital Invitation aapka card sundar bana kar dega.</p>
+    <a class="btn btn-wa wa-order" href="#" data-en="WhatsApp par order karo" data-ne="WhatsApp मा अर्डर गर्नुहोस्">WhatsApp par order karo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">RVi <span style="color:var(--gold2)">Digital Invitation</span></div>
+  <div data-en="Shaadi, Birthday aur har jashn ka digital card • All Nepal" data-ne="विवाह, जन्मदिन र हरेक उत्सवको डिजिटल कार्ड • पूरा नेपाल">Shaadi, Birthday aur har jashn ka digital card • All Nepal</div>
+</footer>
+
+<a class="float-wa wa-order" href="#" data-en="💬 WhatsApp par order karo" data-ne="💬 WhatsApp मा अर्डर गर्नुहोस्">💬 WhatsApp par order karo</a>
+
+<script>
+// WhatsApp number yahan badlo jab number pakka ho jaye (country code ke saath, bina + ke)
+// Abhi placeholder hai, isliye button order wale hisse par le jata hai.
+var WHATSAPP_NUMBER = "97798XXXXXXXX";
+var WA_MESSAGE = "Namaste! Mujhe digital invitation card banwana hai.";
+
+document.querySelectorAll('.wa-order').forEach(function(a){
+  a.addEventListener('click', function(e){
+    if (WHATSAPP_NUMBER.indexOf('X') !== -1) {
+      e.preventDefault();
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    } else {
+      a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WA_MESSAGE);
+      a.target = "_blank";
+    }
+  });
+});
+
+function setLang(lang){
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ne').classList.toggle('active', lang === 'ne');
+  document.documentElement.lang = lang === 'ne' ? 'ne' : 'en';
+}
+</script>
+</body>
+</html>
