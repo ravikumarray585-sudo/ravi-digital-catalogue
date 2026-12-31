@@ -71,6 +71,35 @@ input,select{width:100%;padding:13px;border:1.5px solid #d9a7bd;border-radius:12
 .cd b{display:block;font-size:34px;color:#ffd98a}.cd span{font-size:12.5px;letter-spacing:2px;color:#f3c9dc}
 .endImg{width:min(88vw,380px);border:3px solid #d4af37;border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.6)}
 footer{padding:34px 18px 104px;text-align:center;background:#1d0b26;color:#e9c9d8;line-height:1.8}
+
+/* CINEMATIC INTRO v4 */
+#cinema{position:fixed;inset:0;z-index:58;display:none;overflow:hidden;background:linear-gradient(180deg,#24103e,#5b2565 38%,#b04a7a 68%,#2c1238)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 100px;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.scene.on{opacity:1}
+.scene .mountains{height:58%}
+.scene1bg{position:absolute;inset:-6%;background:radial-gradient(circle at 78% 18%,rgba(255,233,168,.75),transparent 12%),linear-gradient(180deg,#24103e,#5b2565 38%,#c95d8a 68%,#3a1740);animation:skyZoom 3.4s ease both}
+@keyframes skyZoom{from{transform:scale(1.16);filter:blur(5px) brightness(.75)}to{transform:scale(1);filter:none}}
+.sceneCap{position:relative;z-index:3;color:#ffe9b8;letter-spacing:4px;font-size:14px;text-shadow:0 2px 14px #000}
+.sceneCap.big{font-size:clamp(24px,6.5vw,36px);letter-spacing:2px;color:#fff3d6;margin-top:16px}
+#sceneImg{width:min(86vw,390px);max-height:62svh;object-fit:cover;border:3px solid #d4af37;border-radius:190px 190px 22px 22px;box-shadow:0 0 0 8px rgba(212,175,55,.16),0 30px 80px rgba(0,0,0,.7)}
+.scene.on #sceneImg{animation:deityIn 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes deityIn{from{transform:scale(.72) translateY(46px);opacity:0;filter:blur(9px)}55%{opacity:1}to{transform:scale(1.04) translateY(0);opacity:1;filter:none}}
+.goldNames{position:relative;z-index:3;font-size:clamp(46px,13vw,76px);line-height:1.14;font-weight:bold;background:linear-gradient(100deg,#9a6a12,#ffe9a8 32%,#fffbe8 48%,#d4af37 65%,#8a5c0d);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 18px rgba(0,0,0,.65))}
+.scene.on .goldNames{animation:nameIn 3s ease both,shine 3s linear both}
+@keyframes nameIn{from{transform:translateY(42px) scale(.9);opacity:0;letter-spacing:8px}to{transform:none;opacity:1;letter-spacing:1px}}
+@keyframes shine{to{background-position:220% center}}
+.goldNames .weds{font-size:.42em;-webkit-text-fill-color:#ffb7cd;color:#ffb7cd}
+.sceneDate{position:relative;z-index:3;color:#ffeec2;font-size:18px;margin-top:16px;line-height:1.6;text-shadow:0 2px 12px #000}
+#skipIntro{position:absolute;right:14px;bottom:82px;z-index:5;background:rgba(43,10,32,.82);color:#ffe9b8;border:1px solid #d4af37;border-radius:22px;padding:9px 18px;font-size:14px}
+#sceneDots{position:absolute;left:0;right:0;bottom:88px;z-index:4;text-align:center;color:rgba(255,233,184,.45);letter-spacing:8px;font-size:13px}
+#sceneDots b{color:#ffd98a}
+/* section reveal + bigger cinematic feel */
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .9s ease,transform .9s ease}
+.reveal.seen{opacity:1;transform:none}
+section h2{font-size:clamp(34px,8.5vw,48px);text-shadow:0 4px 20px rgba(0,0,0,.55)}
+.card,.ev{border-radius:170px 170px 22px 22px}
+.ev{padding-top:30px}
+@media(prefers-reduced-motion:reduce){.scene1bg,.scene.on #sceneImg,.scene.on .goldNames{animation-duration:.01s}}
 </style></head><body>
 <div id="demoBar">DEMO · RVi DIGITAL INVITATION NEPAL</div>
 <button id="musicBtn" onclick="toggleMusic()">🎵 <span data-en="Music" data-ne="सङ्गीत">Music</span></button>
@@ -93,6 +122,35 @@ footer{padding:34px 18px 104px;text-align:center;background:#1d0b26;color:#e9c9d
   <button id="enterBtn" onclick="enterCard()" data-en="Tap to Enter" data-ne="खोल्न थिच्नुहोस्">Tap to Enter</button>
  </div>
  <div class="diyas">🪔 🕉️ 🪔</div>
+</div>
+
+
+<!-- CINEMATIC INTRO: 3 scenes -->
+<div id="cinema" aria-hidden="true">
+ <div class="scene" id="scene1">
+  <div class="scene1bg"></div>
+  <div class="moon"></div>
+  <svg class="mountains" viewBox="0 0 800 360" preserveAspectRatio="none">
+   <path d="M0 360 L120 150 L210 250 L330 70 L430 230 L540 110 L650 260 L730 170 L800 260 L800 360Z" fill="#3c1c55" opacity=".9"/>
+   <path d="M330 70 L375 140 L345 128 L322 148 L300 122Z M540 110 L572 162 L548 150 L530 166 L516 146Z M120 150 L148 196 L126 186 L108 200 L96 182Z" fill="#fff3f8"/>
+   <path d="M0 360 L160 240 L300 330 L470 220 L620 330 L800 250 L800 360Z" fill="#241033"/>
+  </svg>
+  <div class="sceneCap" data-en="UNDER THE HIMALAYAS" data-ne="हिमालको काखमा">UNDER THE HIMALAYAS</div>
+  <div class="sceneCap big" data-en="A sacred beginning…" data-ne="एउटा पवित्र सुरुवात…">A sacred beginning…</div>
+ </div>
+ <div class="scene" id="scene2">
+  <div class="sceneCap" style="margin-bottom:14px" data-en="WITH THE BLESSINGS OF SHIV–PARVATI" data-ne="शिव–पार्वतीको आशीर्वादसहित">WITH THE BLESSINGS OF SHIV–PARVATI</div>
+  <img id="sceneImg" alt="Shiv Parvati and Nandi illustration">
+  <div class="sceneCap big" data-en="Love blessed by the divine" data-ne="दैवी आशीर्वाद पाएको माया">Love blessed by the divine</div>
+ </div>
+ <div class="scene" id="scene3">
+  <div class="sceneCap" data-en="॥ SHUBH VIVAH ॥" data-ne="॥ शुभ विवाह ॥">॥ SHUBH VIVAH ॥</div>
+  <div class="goldNames">Aashish<br><span class="weds" data-en="weds" data-ne="सँग">weds</span><br>Priya</div>
+  <div class="sceneDate"><span data-en="Falgun 15, 2083 BS" data-ne="फागुन १५, २०८३">Falgun 15, 2083 BS</span><br>27 February 2027 · Janakpur</div>
+  <div class="diyas">🪔 🌸 🪔</div>
+ </div>
+ <div id="sceneDots"><span>●</span><span>●</span><span>●</span></div>
+ <button id="skipIntro" onclick="finishIntro()" data-en="Skip ›" data-ne="छोड्नुहोस् ›">Skip ›</button>
 </div>
 
 <div id="main">
@@ -218,7 +276,7 @@ function renderLocs(){
 }
 const GRADS=['linear-gradient(160deg,#7a1745,#e88ca0)','linear-gradient(160deg,#3c1c55,#b04a7a)','linear-gradient(160deg,#8e1f47,#f2b880)','linear-gradient(160deg,#5b2565,#e88ca0)','linear-gradient(160deg,#6d123c,#d4af37)','linear-gradient(160deg,#4a1c52,#ff9eb5)'];
 document.getElementById('gal').innerHTML=[...GRADS,...GRADS].map((g,i)=>`<div class="frame"><div style="background:${g}">🌸<br>Photo ${i%6+1}</div></div>`).join('');
-for(let i=0;i<46;i++){let s=document.createElement('div');s.className='star';let z=1+Math.random()*2.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;document.getElementById('enter').appendChild(s)}
+for(let i=0;i<46;i++){let s=document.createElement('div');s.className='star';let z=1+Math.random()*2.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;document.getElementById('enter').appendChild(s);let s2=s.cloneNode();s2.style.left=Math.random()*100+'%';document.getElementById('scene1').appendChild(s2);let s3=s.cloneNode();s3.style.left=Math.random()*100+'%';document.getElementById('scene3').appendChild(s3)}
 function petals(n){for(let i=0;i<n;i++){let p=document.createElement('div');p.className='petal';p.textContent=['🌸','🌺','✨','🌼'][i%4];p.style.left=Math.random()*100+'vw';p.style.fontSize=(15+Math.random()*17)+'px';p.style.animationDuration=(3.4+Math.random()*3.4)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),7600)}}
 setInterval(()=>{if(document.getElementById('main').style.display=='block')petals(2)},2600);
 /* music: khud banayi shehnai jaisi tune */
@@ -236,16 +294,38 @@ function toggleMusic(){if(!AC)AC=new(window.AudioContext||window.webkitAudioCont
  document.querySelector('#musicBtn span').textContent=(lang=='en'?'Music ':'सङ्गीत ')+(musicOn?'⏸':'▶')}
 /* auto scroll */
 let autoOn=false,autoTimer=null,pauseUntil=0;
-function autoStep(){if(autoOn&&Date.now()>pauseUntil){window.scrollBy(0,1.1);
- if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){toggleAuto(false)}}}
+let autoPos=0;
+function autoStep(){if(!autoOn)return;
+ if(Date.now()>pauseUntil){autoPos+=0.55;let whole=Math.floor(autoPos);
+  if(whole>0){window.scrollBy(0,whole);autoPos-=whole}
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){toggleAuto(false);return}}
+ autoTimer=requestAnimationFrame(autoStep)}
 function toggleAuto(force){autoOn=(force!==undefined?force:!autoOn);
  let b=document.getElementById('autoBtn');b.style.display='block';b.textContent=autoOn?'⏸ Auto Scroll':'▶ Auto Scroll';
- clearInterval(autoTimer);if(autoOn)autoTimer=setInterval(autoStep,28)}
+ cancelAnimationFrame(autoTimer);if(autoOn)autoTimer=requestAnimationFrame(autoStep)}
 ['touchstart','wheel','mousedown'].forEach(ev=>window.addEventListener(ev,()=>{pauseUntil=Date.now()+4500},{passive:true}));
+let introTimers=[],introDone=false;
+function showScene(n){[1,2,3].forEach(i=>document.getElementById('scene'+i).classList.toggle('on',i==n));
+ document.querySelectorAll('#sceneDots span').forEach((d,i)=>d.innerHTML=i==n-1?'<b>●</b>':'●');
+ petals(26)}
 function enterCard(){petals(38);if(!musicOn)toggleMusic();
- let e=document.getElementById('enter');e.style.transition='opacity .9s,transform .9s';e.style.opacity=0;e.style.transform='scale(1.06)';
- setTimeout(()=>{e.style.display='none';document.getElementById('main').style.display='block';window.scrollTo(0,0);petals(24);
-  setTimeout(()=>toggleAuto(true),2600)},920)}
+ document.getElementById('sceneImg').src=document.querySelector('.heroImg').src;
+ let e=document.getElementById('enter');e.style.transition='opacity .8s,transform .8s';e.style.opacity=0;e.style.transform='scale(1.06)';
+ setTimeout(()=>{e.style.display='none';
+  let c=document.getElementById('cinema');c.style.display='block';c.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';showScene(1);
+  introTimers.push(setTimeout(()=>showScene(2),2700));
+  introTimers.push(setTimeout(()=>showScene(3),5600));
+  introTimers.push(setTimeout(finishIntro,8600))},820)}
+function finishIntro(){if(introDone)return;introDone=true;introTimers.forEach(clearTimeout);
+ let c=document.getElementById('cinema');c.style.transition='opacity .9s';c.style.opacity=0;
+ document.getElementById('main').style.display='block';window.scrollTo(0,0);initReveal();
+ setTimeout(()=>{c.style.display='none';document.body.style.overflow='';petals(30);
+  setTimeout(()=>toggleAuto(true),900)},920)}
+function initReveal(){let els=document.querySelectorAll('section,.card,.ev,.bigFrame,.cd div');
+ els.forEach(el=>el.classList.add('reveal'));
+ let io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{threshold:.12});
+ els.forEach(el=>io.observe(el))}
 function toggleLang(){lang=(lang=='en'?'ne':'en');
  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
  document.getElementById('langBtn').textContent=lang=='en'?'नेपाली':'English';
