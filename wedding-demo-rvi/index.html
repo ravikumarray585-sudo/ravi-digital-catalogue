@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aashish weds Priya — Wedding Invitation Demo | RVi Digital Invitation Nepal</title>
+<meta name="description" content="Premium digital wedding invitation demo by RVi Digital Invitation Nepal. Aisa card Rs 1,499 me, order WhatsApp par.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5c1020;--maroon2:#7a1a2e;--gold:#c9962e;--gold2:#e8c476;--cream:#fdf6e9;--ink:#3d2430;--muted:#8a6d72}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Tiro Devanagari Hindi',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+.serif{font-family:'Playfair Display','Tiro Devanagari Hindi',serif}
+/* demo bar */
+.demobar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(61,8,20,.94);color:#ffe9bd;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:8px 10px}
+.demobar b{color:#fff}
+/* lang + music */
+.controls{position:fixed;top:40px;right:12px;z-index:59;display:flex;gap:8px}
+.controls button{border:1px solid var(--gold);background:rgba(253,246,233,.94);color:var(--maroon);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(92,16,32,.18)}
+.controls button.on{background:var(--maroon);color:#ffe9bd}
+/* mithila border strip (original geometric motif) */
+.mithila{height:26px;background:
+ radial-gradient(circle at 13px 13px,#c9962e 3px,transparent 4px),
+ radial-gradient(circle at 39px 13px,#7a1a2e 3px,transparent 4px);
+ background-size:52px 26px;background-color:#fdf0d3;
+ border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);position:relative}
+.mithila::after{content:"";position:absolute;inset:5px 0;background:
+ linear-gradient(45deg,transparent 46%,#c9962e 47%,#c9962e 53%,transparent 54%),
+ linear-gradient(-45deg,transparent 46%,#7a1a2e 47%,#7a1a2e 53%,transparent 54%);
+ background-size:26px 16px;opacity:.55}
+/* opening overlay */
+#opening{position:fixed;inset:0;z-index:70;background:radial-gradient(120% 90% at 50% 0%,#8a2438 0%,#5c1020 55%,#38060f 100%);color:#ffe9bd;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
+#opening.gone{opacity:0;visibility:hidden;pointer-events:none}
+.garland{position:absolute;top:34px;left:0;right:0;display:flex;justify-content:space-between;padding:0 4px;pointer-events:none}
+.garland i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd76e,#f39c12 60%,#d97c06);box-shadow:0 0 0 3px rgba(243,156,18,.25);animation:sway 3s ease-in-out infinite alternate}
+.garland i:nth-child(even){background:radial-gradient(circle at 35% 35%,#ffb3c1,#e75480 60%,#c23a63);animation-delay:.6s;margin-top:14px}
+@keyframes sway{from{transform:translateY(0)}to{transform:translateY(7px)}}
+#opening .om{font-size:1.6rem;color:var(--gold2)}
+#opening h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.2rem);color:#fff;line-height:1.15;margin:8px 0 4px}
+#opening .sub{color:#f3d9a4;font-size:.95rem;max-width:340px}
+.bellwrap{margin:26px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;animation:bellsIdle 3.4s ease-in-out infinite}
+.bellwrap.ringing{animation:bellRing .55s ease-in-out 4}
+@keyframes bellsIdle{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes bellRing{0%,100%{transform:rotate(0)}25%{transform:rotate(17deg)}75%{transform:rotate(-17deg)}}
+.tapmsg{font-weight:700;color:#fff;letter-spacing:.04em;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+.skipbtn{margin-top:22px;background:none;border:1px solid rgba(255,233,189,.6);color:#ffe9bd;border-radius:999px;padding:9px 22px;font-family:inherit;font-weight:600;cursor:pointer}
+.petal{position:fixed;top:-24px;z-index:71;width:14px;height:18px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffb3c1,#e75480);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(560deg);opacity:.15}}
+/* layout */
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+section{padding:52px 0 8px;text-align:center}
+.kicker{letter-spacing:.28em;font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase}
+h2{font-family:'Playfair Display','Tiro Devanagari Hindi',serif;color:var(--maroon);font-size:clamp(1.7rem,6vw,2.3rem);margin:8px 0 6px}
+.orn{color:var(--gold);letter-spacing:.5em;margin:10px 0}
+.lead{color:var(--muted);font-size:.95rem;max-width:460px;margin:0 auto;line-height:1.65}
+/* hero */
+.hero{padding-top:104px;background:radial-gradient(90% 60% at 50% 0%,#fbeed3 0%,var(--cream) 70%)}
+.hero .om{font-size:1.8rem;color:var(--gold)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,11vw,4rem);color:var(--maroon);line-height:1.12}
+.hero h1 .amp{display:block;font-style:italic;color:var(--gold);font-size:.55em;margin:2px 0}
+.hero .date{margin-top:16px;font-weight:700;color:var(--maroon2);font-size:1.05rem}
+.hero .place{color:var(--muted);margin-top:4px}
+.arch{width:min(300px,78vw);aspect-ratio:3/4;margin:30px auto 6px;border:3px solid var(--gold);border-radius:150px 150px 18px 18px;outline:2px solid #efd9a7;outline-offset:7px;background:linear-gradient(180deg,#7a1a2e,#5c1020);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9bd;padding:22px;position:relative;overflow:hidden}
+.arch::before{content:"🪔";font-size:2.6rem}
+.arch .mono{font-family:'Playfair Display',serif;font-size:3rem;color:#fff;margin:8px 0 2px}
+.arch p{font-size:.85rem;line-height:1.6;color:#f3d9a4}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 4px}
+.parents .card{background:#fff;border:1px solid #f0e2c8;border-radius:18px;padding:18px 12px;box-shadow:0 8px 24px rgba(92,16,32,.08)}
+.parents h3{font-family:'Playfair Display',serif;color:var(--maroon);font-size:1.15rem}
+.parents p{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:6px}
+/* countdown */
+.count{display:flex;justify-content:center;gap:10px;margin:24px 0 6px}
+.count .box{background:var(--maroon);color:#fff;border-radius:16px;min-width:70px;padding:14px 6px;box-shadow:0 10px 24px rgba(92,16,32,.25)}
+.count .num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--gold2);line-height:1}
+.count .lab{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;color:#f3d9a4}
+/* programme */
+.prog{display:grid;gap:14px;margin-top:24px;text-align:left}
+.event{background:#fff;border:1px solid #f0e2c8;border-left:6px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(92,16,32,.07);display:flex;gap:16px;align-items:flex-start}
+.event .ico{font-size:2rem;line-height:1}
+.event h3{font-family:'Playfair Display','Tiro Devanagari Hindi',serif;color:var(--maroon);font-size:1.25rem}
+.event p{color:var(--muted);font-size:.88rem;line-height:1.6;margin-top:3px}
+.event .when{color:var(--maroon2);font-weight:700;font-size:.9rem}
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.ph{aspect-ratio:3/4;border-radius:18px;border:3px solid var(--gold);outline:2px solid #efd9a7;outline-offset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;padding:14px}
+.ph .big{font-size:2.6rem}
+.ph p{font-size:.8rem;line-height:1.5;color:#ffe9bd}
+.ph1{background:linear-gradient(160deg,#8a2438,#5c1020)}
+.ph2{background:linear-gradient(160deg,#b97a1e,#7a4a08)}
+.ph3{background:linear-gradient(160deg,#1e6b5a,#0f4034)}
+.ph4{background:linear-gradient(160deg,#7a1a4e,#4a0e2e)}
+/* venue / dress / rsvp */
+.panel{background:#fff;border:1px solid #f0e2c8;border-radius:22px;padding:28px 20px;box-shadow:0 10px 28px rgba(92,16,32,.08);margin-top:24px}
+.btn{display:inline-block;background:var(--maroon);color:#ffe9bd;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 30px;margin-top:16px;box-shadow:0 10px 24px rgba(92,16,32,.28)}
+.btn.gold{background:linear-gradient(135deg,#e8c476,#c9962e);color:#4a2c00}
+.btn.wa{background:#1faa55;color:#fff}
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;text-align:left}
+.dress div{background:var(--cream);border:1px solid #f0e2c8;border-radius:14px;padding:14px;font-size:.88rem;line-height:1.55}
+.dress b{color:var(--maroon)}
+/* footer price */
+.pricebar{margin:56px 0 0;background:linear-gradient(135deg,#5c1020,#7a1a2e);color:#ffe9bd;text-align:center;padding:38px 20px 44px}
+.pricebar h2{color:#fff}
+.pricebar p{color:#f3d9a4;line-height:1.65;font-size:.95rem;max-width:440px;margin:0 auto}
+.pricebar .amt{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold2);font-weight:800;margin:12px 0 2px}
+.thanks{padding:40px 0 10px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:420px){.count .box{min-width:62px}.parents{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="demobar">DEMO · <b>RVi Digital Invitation Nepal</b></div>
+<div class="controls">
+  <button id="langEn" class="on" onclick="setLang('en')">EN</button>
+  <button id="langNe" onclick="setLang('ne')">नेपाली</button>
+  <button id="musicBtn" onclick="toggleMusic()" aria-label="Music">🎵</button>
+</div>
+
+<!-- OPENING -->
+<div id="opening">
+  <div class="garland" id="garland"></div>
+  <div class="om">ॐ</div>
+  <div class="kicker" data-en="Shubh Vivah" data-ne="शुभ विवाह">Shubh Vivah</div>
+  <h1>Aashish <span style="color:var(--gold2);font-style:italic">&amp;</span> Priya</h1>
+  <p class="sub" data-en="Janakpur is calling you to a wedding full of blessings, music and marigolds." data-ne="जनकपुरले तपाईंलाई आशीर्वाद, सङ्गीत र सयपत्रीले भरिएको विवाहमा बोलाइरहेको छ।">Janakpur is calling you to a wedding full of blessings, music and marigolds.</p>
+  <div class="bellwrap" id="bell" role="button" aria-label="Ring the temple bell" tabindex="0">
+    <svg width="130" height="168" viewBox="0 0 130 168" fill="none" aria-hidden="true">
+      <line x1="65" y1="0" x2="65" y2="26" stroke="#e8c476" stroke-width="4"/>
+      <circle cx="65" cy="34" r="9" stroke="#e8c476" stroke-width="5" fill="none"/>
+      <path d="M65 43 C44 52 36 74 36 98 L36 116 L94 116 L94 98 C94 74 86 52 65 43 Z" fill="url(#bg1)"/>
+      <rect x="28" y="116" width="74" height="13" rx="6" fill="#c9962e"/>
+      <circle cx="65" cy="142" r="11" fill="#e8c476"/>
+      <path d="M46 96 Q65 84 84 96" stroke="#7a4a08" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d488"/><stop offset=".55" stop-color="#d9a83f"/><stop offset="1" stop-color="#a8741a"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="tapmsg" data-en="🔔 Tap the temple bell to open" data-ne="🔔 मन्दिरको घण्टी बजाएर खोल्नुहोस्">🔔 Tap the temple bell to open</div>
+  <button class="skipbtn" onclick="openCard()" data-en="Skip opening →" data-ne="सिधै खोल्नुहोस् →">Skip opening →</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="om">ॐ</div>
+    <div class="kicker" data-en="With the blessings of our families" data-ne="हाम्रा परिवारको आशीर्वादसहित">With the blessings of our families</div>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="kicker" data-en="Shubh Vivah" data-ne="शुभ विवाह">Shubh Vivah</div>
+    <h1>Aashish Kumar<span class="amp" data-en="weds" data-ne="सँग">weds</span>Priya Kumari</h1>
+    <p class="date" data-en="Falgun 15, 2083 BS · 27 February 2027" data-ne="फागुन १५, २०८३ · २७ फेब्रुअरी २०२७">Falgun 15, 2083 BS · 27 February 2027</p>
+    <p class="place" data-en="Janaki Mandir Parisar, Janakpur" data-ne="जानकी मन्दिर परिसर, जनकपुर">Janaki Mandir Parisar, Janakpur</p>
+    <div class="arch">
+      <div class="mono">A ♥ P</div>
+      <p data-en="Your couple photo will shine here in your own card." data-ne="तपाईंको कार्डमा यहाँ तपाईंहरूको फोटो चम्किनेछ।">Your couple photo will shine here in your own card.</p>
+    </div>
+    <div class="parents">
+      <div class="card">
+        <h3 data-en="The Groom" data-ne="दुलाहा">The Groom</h3>
+        <p><b>Aashish Kumar</b><br>
+        <span data-en="Son of Mr. Ram Bahadur Kumar &amp; Mrs. Sita Devi, Janakpur" data-ne="श्री राम बहादुर कुमार तथा श्रीमती सीता देवीका छोरा, जनकपुर">Son of Mr. Ram Bahadur Kumar &amp; Mrs. Sita Devi, Janakpur</span></p>
+      </div>
+      <div class="card">
+        <h3 data-en="The Bride" data-ne="दुलही">The Bride</h3>
+        <p><b>Priya Kumari</b><br>
+        <span data-en="Daughter of Mr. Shyam Narayan &amp; Mrs. Gita Devi, Janakpur" data-ne="श्री श्याम नारायण तथा श्रीमती गीता देवीकी छोरी, जनकपुर">Daughter of Mr. Shyam Narayan &amp; Mrs. Gita Devi, Janakpur</span></p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:14px;font-size:.8rem" data-en="(Sample names for demo — your card will carry your own family names.)" data-ne="(डेमोका लागि नमुना नाम — तपाईंको कार्डमा तपाईंको आफ्नै परिवारको नाम हुनेछ।)">(Sample names for demo — your card will carry your own family names.)</p>
+  </div>
+</header>
+<div class="mithila" style="margin-top:44px"></div>
+
+<!-- COUNTDOWN -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker" data-en="Save the Date" data-ne="मिति सम्झनुहोस्">Save the Date</div>
+    <h2 data-en="Counting the days to forever" data-ne="सधैंको लागि दिन गन्दै">Counting the days to forever</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="lead" data-en="Falgun 15, 2083 BS · Saturday, 27 February 2027 · Janakpur" data-ne="फागुन १५, २०८३ · शनिबार, २७ फेब्रुअरी २०२७ · जनकपुर">Falgun 15, 2083 BS · Saturday, 27 February 2027 · Janakpur</p>
+    <div class="count">
+      <div class="box"><div class="num" id="cdD">–</div><div class="lab" data-en="Days" data-ne="दिन">Days</div></div>
+      <div class="box"><div class="num" id="cdH">–</div><div class="lab" data-en="Hours" data-ne="घण्टा">Hours</div></div>
+      <div class="box"><div class="num" id="cdM">–</div><div class="lab" data-en="Minutes" data-ne="मिनेट">Minutes</div></div>
+      <div class="box"><div class="num" id="cdS">–</div><div class="lab" data-en="Seconds" data-ne="सेकेन्ड">Seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker" data-en="Celebrations" data-ne="कार्यक्रमहरू">Celebrations</div>
+    <h2 data-en="Wedding Programme" data-ne="विवाह कार्यक्रम">Wedding Programme</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="prog">
+      <div class="event"><div class="ico">🌼</div><div>
+        <h3 data-en="Haldi" data-ne="हल्दी">Haldi</h3>
+        <p class="when" data-en="Falgun 12, 2083 · 24 Feb 2027 · 10:00 AM" data-ne="फागुन १२, २०८३ · २४ फेब्रुअरी २०२७ · बिहान १० बजे">Falgun 12, 2083 · 24 Feb 2027 · 10:00 AM</p>
+        <p data-en="Turmeric, marigolds and laughter at the family home, Janakpur." data-ne="परिवारको घर, जनकपुरमा हल्दी, सयपत्री र हाँसो।">Turmeric, marigolds and laughter at the family home, Janakpur.</p>
+      </div></div>
+      <div class="event"><div class="ico">🌿</div><div>
+        <h3 data-en="Mehndi" data-ne="मेहन्दी">Mehndi</h3>
+        <p class="when" data-en="Falgun 13, 2083 · 25 Feb 2027 · 4:00 PM" data-ne="फागुन १३, २०८३ · २५ फेब्रुअरी २०२७ · दिउँसो ४ बजे">Falgun 13, 2083 · 25 Feb 2027 · 4:00 PM</p>
+        <p data-en="Henna, songs and dholak at the bride's home, Janakpur." data-ne="दुलहीको घर, जनकपुरमा मेहन्दी, गीत र ढोलक।">Henna, songs and dholak at the bride's home, Janakpur.</p>
+      </div></div>
+      <div class="event"><div class="ico">🛕</div><div>
+        <h3 data-en="Swayamvar &amp; Wedding" data-ne="स्वयम्वर तथा विवाह">Swayamvar &amp; Wedding</h3>
+        <p class="when" data-en="Falgun 15, 2083 · 27 Feb 2027 · 10:00 AM" data-ne="फागुन १५, २०८३ · २७ फेब्रुअरी २०२७ · बिहान १० बजे">Falgun 15, 2083 · 27 Feb 2027 · 10:00 AM</p>
+        <p data-en="Garland exchange and sacred vows at Janaki Mandir Parisar, Janakpur." data-ne="जानकी मन्दिर परिसर, जनकपुरमा माला साटासाट र पवित्र वाचा।">Garland exchange and sacred vows at Janaki Mandir Parisar, Janakpur.</p>
+      </div></div>
+      <div class="event"><div class="ico">🎉</div><div>
+        <h3 data-en="Reception" data-ne="रिसेप्सन">Reception</h3>
+        <p class="when" data-en="Falgun 16, 2083 · 28 Feb 2027 · 6:00 PM" data-ne="फागुन १६, २०८३ · २८ फेब्रुअरी २०२७ · साँझ ६ बजे">Falgun 16, 2083 · 28 Feb 2027 · 6:00 PM</p>
+        <p data-en="Dinner and blessings with family and friends, Janakpur." data-ne="जनकपुरमा परिवार र साथीहरूसँग खाना र आशीर्वाद।">Dinner and blessings with family and friends, Janakpur.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker" data-en="Our Moments" data-ne="हाम्रा पलहरू">Our Moments</div>
+    <h2 data-en="Photo Gallery" data-ne="फोटो ग्यालरी">Photo Gallery</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <p class="lead" data-en="In your card, your own 5–10 photos will appear here in golden frames." data-ne="तपाईंको कार्डमा यहाँ तपाईंका आफ्नै ५–१० फोटो सुनौलो फ्रेममा देखिनेछन्।">In your card, your own 5–10 photos will appear here in golden frames.</p>
+    <div class="gallery">
+      <div class="ph ph1"><div class="big">🛕</div><p data-en="Your photo here" data-ne="तपाईंको फोटो यहाँ">Your photo here</p></div>
+      <div class="ph ph2"><div class="big">🪔</div><p data-en="Your photo here" data-ne="तपाईंको फोटो यहाँ">Your photo here</p></div>
+      <div class="ph ph3"><div class="big">🦚</div><p data-en="Your photo here" data-ne="तपाईंको फोटो यहाँ">Your photo here</p></div>
+      <div class="ph ph4"><div class="big">🌼</div><p data-en="Your photo here" data-ne="तपाईंको फोटो यहाँ">Your photo here</p></div>
+    </div>
+  </div>
+</section>
+<div class="mithila" style="margin-top:48px"></div>
+
+<!-- VENUE -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker" data-en="Venue" data-ne="स्थान">Venue</div>
+    <h2 data-en="Where to Come" data-ne="कहाँ आउने">Where to Come</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="panel">
+      <div style="font-size:2.4rem">🛕</div>
+      <h3 class="serif" style="color:var(--maroon);font-size:1.4rem;margin-top:8px" data-en="Janaki Mandir Parisar" data-ne="जानकी मन्दिर परिसर">Janaki Mandir Parisar</h3>
+      <p class="lead" style="margin-top:6px" data-en="Janakpur, Dhanusha, Nepal<br>Wedding ceremony from 10:00 AM, Falgun 15, 2083" data-ne="जनकपुर, धनुषा, नेपाल<br>विवाह समारोह बिहान १० बजेदेखि, फागुन १५, २०८३">Janakpur, Dhanusha, Nepal<br>Wedding ceremony from 10:00 AM, Falgun 15, 2083</p>
+      <a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Janaki+Mandir+Janakpur" data-en="📍 Open in Google Maps" data-ne="📍 गुगल म्यापमा खोल्नुहोस्">📍 Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker" data-en="Dress Code" data-ne="पहिरन">Dress Code</div>
+    <h2 data-en="What to Wear" data-ne="के लगाउने">What to Wear</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="dress">
+      <div><b data-en="🌼 Haldi" data-ne="🌼 हल्दी">🌼 Haldi</b><br><span data-en="Yellow and marigold colours" data-ne="पहेँलो र सयपत्री रङ">Yellow and marigold colours</span></div>
+      <div><b data-en="🌿 Mehndi" data-ne="🌿 मेहन्दी">🌿 Mehndi</b><br><span data-en="Green and festive colours" data-ne="हरियो र चाडपर्वका रङ">Green and festive colours</span></div>
+      <div><b data-en="🛕 Wedding" data-ne="🛕 विवाह">🛕 Wedding</b><br><span data-en="Traditional dress, maroon and gold" data-ne="परम्परागत पहिरन, मरुन र सुनौलो">Traditional dress, maroon and gold</span></div>
+      <div><b data-en="🎉 Reception" data-ne="🎉 रिसेप्सन">🎉 Reception</b><br><span data-en="Formal and elegant" data-ne="औपचारिक र सुन्दर">Formal and elegant</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="kicker">RSVP</div>
+    <h2 data-en="Will You Join Us?" data-ne="के तपाईं आउनुहुन्छ?">Will You Join Us?</h2>
+    <div class="orn">✦ ✦ ✦</div>
+    <div class="panel">
+      <p class="lead" data-en="Please confirm your presence on WhatsApp so we can welcome you properly." data-ne="कृपया WhatsApp मा आफ्नो उपस्थिति पक्का गर्नुहोस्, ताकि हामी तपाईंलाई राम्ररी स्वागत गर्न सकौं।">Please confirm your presence on WhatsApp so we can welcome you properly.</p>
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/9779822471822?text=Namaste%2C%20ma%20Aashish%20ra%20Priya%20ko%20bihema%20aaunchhu%20(RSVP%20demo)" data-en="💬 RSVP on WhatsApp" data-ne="💬 WhatsApp मा RSVP गर्नुहोस्">💬 RSVP on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- THANKS -->
+<section class="thanks reveal">
+  <div class="wrap">
+    <div style="font-size:2rem">🙏</div>
+    <h2 data-en="Dhanyavaad" data-ne="धन्यवाद">Dhanyavaad</h2>
+    <p class="lead" data-en="Your presence and blessings are the greatest gift for Aashish and Priya. We look forward to celebrating with you in Janakpur." data-ne="तपाईंको उपस्थिति र आशीर्वाद नै आशिष र प्रियाका लागि सबैभन्दा ठूलो उपहार हो। जनकपुरमा तपाईंसँगै उत्सव मनाउन पर्खिरहेका छौं।">Your presence and blessings are the greatest gift for Aashish and Priya. We look forward to celebrating with you in Janakpur.</p>
+    <p class="serif" style="color:var(--maroon);font-size:1.3rem;margin-top:16px">— Aashish ♥ Priya —</p>
+  </div>
+</section>
+
+<!-- PRICE / ORDER -->
+<footer class="pricebar">
+  <div class="kicker" style="color:var(--gold2)">RVi Digital Invitation Nepal</div>
+  <h2 data-en="Want a card like this?" data-ne="यस्तै कार्ड चाहियो?">Want a card like this?</h2>
+  <div class="amt">Rs 1,499</div>
+  <p data-en="Aisa card Rs 1,499 me — haldi, mehndi, shaadi, reception, photo, music, map aur countdown ke saath. Order WhatsApp par, 24 ghante me card ready." data-ne="यस्तै कार्ड रु १,४९९ मा — हल्दी, मेहन्दी, विवाह, रिसेप्सन, फोटो, सङ्गीत, म्याप र काउन्टडाउनसहित। WhatsApp मा अर्डर गर्नुहोस्, २४ घण्टामा कार्ड तयार।">Aisa card Rs 1,499 me — haldi, mehndi, shaadi, reception, photo, music, map aur countdown ke saath. Order WhatsApp par, 24 ghante me card ready.</p>
+  <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/9779822471822?text=Namaste%2C%20mujhe%20wedding%20digital%20invitation%20card%20banwana%20hai%20(Rs%201%2C499%20wala)" data-en="💬 WhatsApp par order karo" data-ne="💬 WhatsApp मा अर्डर गर्नुहोस्">💬 WhatsApp par order karo</a>
+  <p style="margin-top:20px;font-size:.8rem;opacity:.85">Made with ❤️ by RVi Digital Invitation Nepal · Demo card, sample names</p>
+</footer>
+
+<script>
+// garland
+(function(){var g=document.getElementById('garland');for(var i=0;i<22;i++){g.appendChild(document.createElement('i'));}})();
+// language
+function setLang(l){
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    var v=el.getAttribute('data-'+l); if(v===null)return;
+    if(v.indexOf('<')>-1){el.innerHTML=v;}else{el.textContent=v;}
+  });
+  document.getElementById('langEn').classList.toggle('on',l==='en');
+  document.getElementById('langNe').classList.toggle('on',l==='ne');
+  document.documentElement.lang=(l==='ne'?'ne':'en');
+}
+// countdown to 27 Feb 2027 10:00 Nepal time
+var target=new Date('2027-02-27T10:00:00+05:45').getTime();
+function tick(){
+  var d=Math.max(0,target-Date.now());
+  var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+  document.getElementById('cdD').textContent=days;
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+// petals
+function petals(n){
+  var cols=['linear-gradient(135deg,#ffb3c1,#e75480)','linear-gradient(135deg,#ffd76e,#f39c12)','linear-gradient(135deg,#fff3d6,#e8c476)'];
+  for(var i=0;i<n;i++){
+    var p=document.createElement('div');p.className='petal';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.background=cols[i%3];
+    p.style.animationDuration=(2.6+Math.random()*2.4)+'s';
+    p.style.animationDelay=(Math.random()*.9)+'s';
+    document.body.appendChild(p);
+    (function(el){setTimeout(function(){el.remove();},6200);})(p);
+  }
+}
+// audio: bell + synthesized shehnai-like tune (original, no copyrighted song)
+var AC=null,musicOn=false,musicTimer=null,master=null;
+function audio(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);}
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function bellSound(){
+  var ac=audio(),t=ac.currentTime;
+  [1318,1975,2637,3520].forEach(function(f,i){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.22/(i+1),t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+2.3);
+  });
+}
+var notes=[293.66,329.63,392,440,493.88,587.33,493.88,440,392,329.63,293.66,329.63,392,440,392,329.63];
+var ni=0;
+function playNote(){
+  if(!musicOn)return;
+  var ac=audio(),t=ac.currentTime,f=notes[ni%notes.length];ni++;
+  var o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter(),vib=ac.createOscillator(),vg=ac.createGain();
+  o.type='sawtooth';o.frequency.value=f;
+  vib.frequency.value=5.5;vg.gain.value=f*.006;vib.connect(vg);vg.connect(o.frequency);
+  fl.type='lowpass';fl.frequency.value=1400;fl.Q.value=2;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+.09);
+  g.gain.setValueAtTime(.055,t+.42);g.gain.linearRampToValueAtTime(0,t+.58);
+  o.connect(fl);fl.connect(g);g.connect(master);
+  o.start(t);vib.start(t);o.stop(t+.62);vib.stop(t+.62);
+  // soft drone every 4 notes
+  if(ni%4===1){
+    var d=ac.createOscillator(),dg=ac.createGain();
+    d.type='triangle';d.frequency.value=146.83;
+    dg.gain.setValueAtTime(.03,t);dg.gain.linearRampToValueAtTime(0,t+2.3);
+    d.connect(dg);dg.connect(master);d.start(t);d.stop(t+2.4);
+  }
+  musicTimer=setTimeout(playNote,600);
+}
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'🔊':'🎵';
+  if(musicOn){audio();playNote();}else{clearTimeout(musicTimer);}
+}
+// opening
+var opened=false;
+function openCard(){
+  if(opened)return;opened=true;
+  document.getElementById('opening').classList.add('gone');
+  petals(42);
+  if(!musicOn)toggleMusic();
+  window.scrollTo(0,0);
+}
+document.getElementById('bell').addEventListener('click',function(){
+  var b=this;b.classList.remove('ringing');void b.offsetWidth;b.classList.add('ringing');
+  bellSound();petals(26);
+  setTimeout(openCard,1150);
+});
+document.getElementById('bell').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});
+</script>
+</body>
+</html>
